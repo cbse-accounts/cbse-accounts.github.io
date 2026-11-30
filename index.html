@@ -166,6 +166,41 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 pre.fmt{background:var(--tint);padding:12px;border-radius:8px;font-size:13px;overflow-x:auto}
 @media(max-width:700px){.login{grid-template-columns:1fr;margin:16px auto}.cover{border-radius:14px 14px 0 0;min-height:220px;padding:32px 28px 28px 56px}.plate{top:40px;left:56px}.login .card{border-radius:0 0 14px 14px}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px 10px 28px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:3px 0;text-align:right;flex-wrap:wrap}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;text-align:left}.stack td:empty{display:none}.stack tr.grp{padding-left:28px}.stack tr.grp td::before{content:none}.ledger td:first-child{padding-left:0}.cols{grid-template-columns:1fr}.top{grid-template-columns:1fr}.who{justify-content:flex-start}.big{font-size:36px}.timer{font-size:24px}.qi{grid-template-columns:auto minmax(0,1fr)}.qi>.acts{grid-column:1/-1;justify-content:flex-start}}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 14px;margin-top:10px;padding:10px 12px;border:1px dashed var(--rule);border-radius:8px}
+.kf p{grid-column:1/-1;margin:0;font-size:14px}
+.kf label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.sug{margin-top:10px;padding:8px 12px;border-radius:8px;background:color-mix(in srgb,var(--amber) 12%,var(--paper));font-size:15px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kt td,.kt th{white-space:normal}
+.steps{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px}
+.steps label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.steps input{width:20px;height:20px;accent-color:var(--green);flex:none}
+.steps .ok{color:var(--g2);font-weight:700}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font-family:inherit;font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;border:1px solid var(--rule);background:var(--paper);color:var(--mute);cursor:pointer;min-height:32px}
+.tag.on{background:var(--red);border-color:var(--red);color:#fff}
+span.tag{cursor:default;background:color-mix(in srgb,var(--red) 12%,var(--paper));color:var(--red);border-color:transparent}
+.gm input.pre{border-color:var(--amber);border-width:2px}
+.readfs{border:0;padding:0;margin:0;min-width:0;display:block}
+.readbar{position:sticky;top:0;z-index:4;background:var(--amber);color:#fff;font-weight:700;padding:10px 16px;border-radius:8px;margin-bottom:12px}
+.bars{display:grid;gap:8px;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.brow{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 4em;gap:12px;align-items:center;font-size:15px}
+.btrack{height:14px;background:var(--tint);border-radius:7px;overflow:hidden}
+.btrack i{display:block;height:100%;background:var(--g2);border-radius:7px}
+.btrack i.mid{background:var(--amber)}.btrack i.low{background:var(--red)}
+.brow b{text-align:right;font-variant-numeric:tabular-nums}
+svg.chart{width:100%;max-width:720px;height:auto;display:block}
+svg.chart text{fill:var(--mute);font-size:12px;font-family:inherit}
+svg.chart .ln{fill:none;stroke:var(--g2);stroke-width:2.5}
+svg.chart circle{fill:var(--g2)}
+svg.chart .gl{stroke:var(--rule)}
+svg.spark{width:110px;height:28px;display:block}
+svg.spark polyline{fill:none;stroke:var(--g2);stroke-width:2}
+.rpt{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:24px 28px}
+.rpt h1{margin-bottom:2px}
+.rpt .remarks{min-height:90px;border:1px dashed var(--rule);border-radius:8px;padding:10px;margin-top:6px}
+.res-ok{color:var(--g2);font-weight:700}.res-bad{color:var(--red);font-weight:700}
+@media(max-width:600px){.brow{grid-template-columns:1fr 3.5em}.brow .btrack{grid-column:1/-1;grid-row:2}}
+@media print{header.top,.noprint,footer.foot,#wmk{display:none!important}body:not(.student-lock){background:#fff}.rpt{border:0;padding:0}.wrap{padding:0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead?.rows[0]?.cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -189,7 +224,11 @@ function rich(t){const L=String(t??'').split('\n');let h='',tb=[];const flush=()
 const genpw=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let s='';const r=crypto.getRandomValues(new Uint8Array(8));r.forEach(x=>s+=a[x%a.length]);return s};
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
-let S=LS.get('ap_session'),V={n:'login'},TK=null,rid=0;
+let S=LS.get('ap_session'),V={n:'login'},TK=null,PQ=null,DR=null,rid=0;
+const STU_VIEWS=['home','take','result','acct','practice','pq','drill','progress'];
+const LOCKV=['take','result','practice','pq','drill'];
+const TAGS=['Wrong ratio used','Calculation error','Wrong side (Dr/Cr)','Wrong account name','Missed an adjustment','Narration missing','Format not followed','Balancing wrong','Concept error','Incomplete answer'];
+const ST=()=>V.n=='take'?TK:V.n=='pq'?PQ:V.n=='drill'?DR:null;
 function devName(){const a=navigator.userAgent;const os=/Android/.test(a)?'Android':/iPhone|iPad/.test(a)?'iPhone/iPad':/Windows/.test(a)?'Windows':/Mac/.test(a)?'Mac':/Linux/.test(a)?'Linux':'device';const br=/Edg\//.test(a)?'Edge':/Chrome\//.test(a)?'Chrome':/Firefox\//.test(a)?'Firefox':/Safari\//.test(a)?'Safari':'Browser';return `${br} on ${os}`}
 
 async function api(fn,args={}){
@@ -203,18 +242,18 @@ const errText=e=>MSG[e.message]||(e.message=='NETWORK'?'Could not reach the serv
 function ended(){S=null;LS.del('ap_session');TK=null;V={n:'login',bad:1,msg:'You were signed out because your account was signed in on another device (or your teacher signed you out). Only one login is allowed at a time.'};render()}
 
 /* ---------------- rendering ---------------- */
-function header(){const t=S.role=='teacher';const nav=t?[['t-home','Overview'],['t-tests','Tests & answers'],['t-subs','Marking'],['t-users','Students'],['t-qs','Question bank'],['acct','Account']]:[['home','My tests'],['acct','Account']];
-  const on=n=>V.n==n||(n=='t-subs'&&V.n=='t-grade')||(n=='t-tests'&&V.n=='t-test')||(n=='t-qs'&&(V.n=='t-q'||V.n=='t-import'))||(n=='home'&&(V.n=='take'||V.n=='result'));
+function header(){const t=S.role=='teacher';const nav=t?[['t-home','Overview'],['t-dash','Dashboard'],['t-tests','Tests & answers'],['t-subs','Marking'],['t-users','Students'],['t-qs','Question bank'],['acct','Account']]:[['home','My tests'],['practice','Practice'],['progress','My progress'],['acct','Account']];
+  const on=n=>V.n==n||(n=='t-subs'&&V.n=='t-grade')||(n=='t-tests'&&V.n=='t-test')||(n=='t-qs'&&(V.n=='t-q'||V.n=='t-import'))||(n=='home'&&(V.n=='take'||V.n=='result'))||(n=='practice'&&(V.n=='pq'||V.n=='drill'))||(n=='t-dash'&&V.n=='t-report')||(n=='t-tests'&&V.n=='t-integ');
   return `<header class="top"><div class="brand"><b>Accounts Practice</b><span>${t?'Teacher':'Class '+esc(S.cls)}</span></div><div class="who"><span>${esc(S.name)}</span><button class="btn light sm" data-act="logout">Sign out</button></div><nav>${nav.map(([n,l])=>`<button class="${on(n)?'on':''}" data-act="go" data-n="${n}">${l}</button>`).join('')}</nav></header>`}
 async function render(){
   const my=++rid;const u=S;
-  if(!u)V.n='login';else if(u.role=='student'&&!['home','take','result','acct'].includes(V.n))V.n='home';else if(u.role=='teacher'&&['login','home','take','result'].includes(V.n))V.n='t-home';
+  if(!u)V.n='login';else if(u.role=='student'&&!STU_VIEWS.includes(V.n))V.n='home';else if(u.role=='teacher'&&(V.n=='login'||STU_VIEWS.includes(V.n)&&V.n!='acct'))V.n='t-home';
   const app=$('#app');
   app.innerHTML=(u?header():'')+(u&&V.msg?`<div class="wrap" style="padding-bottom:0"><p class="note ${V.bad?'bad':''}">${esc(V.msg)}</p></div>`:'')+`<main id="main"><div class="loading">Loading…</div></main>`;
   let html;try{html=await VIEWS[V.n]()}catch(e){if(e.message=='SESSION_ENDED')return;html=`<section class="wrap"><p class="note bad">${esc(errText(e))}</p><button class="btn ghost" data-act="go" data-n="${u?(u.role=='teacher'?'t-home':'home'):'login'}">Back</button></section>`}
   if(my!==rid)return;
   $('#main').innerHTML=html+(u?`<footer class="wrap foot">Accounts Practice · CBSE Class 11 &amp; 12</footer>`:'');
-  const wm=$('#wmk');const show=u&&u.role=='student'&&(V.n=='take'||V.n=='result');wm.hidden=!show;document.body.classList.toggle('student-lock',!!show);
+  const wm=$('#wmk');const show=locked();wm.hidden=!show;document.body.classList.toggle('student-lock',!!show);
   if(show)wm.style.setProperty('--wm',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='280' height='170'><text x='20' y='100' transform='rotate(-22 140 85)' font-family='sans-serif' font-size='14' fill='rgba(128,128,128,.16)'>${esc(u.name+' · '+u.username)}</text></svg>`)}")`);
   loadPhotos();tick();if(V.after){const f=V.after;V.after=null;f()}}
 
@@ -246,36 +285,122 @@ async function vHome(){const d=await call('s_home');const ts=d.tests||[];const m
 
 function qHead(q,i){return `<div class="qh"><span class="qn">Q${i+1}</span><span class="qt">${TY[q.qtype]}</span><span class="qm">${num(q.marks)} mark${q.marks==1?'':'s'}</span></div>`}
 function phList(ids,del){return ids.length?`<div class="phs ${del?'':'big'}">${ids.map(p=>`<div class="ph"><img data-photo="${esc(p.id)}" alt="Uploaded answer page">${del?`<button class="btn sm danger" data-act="phdel" data-id="${esc(p.id)}" data-confirm aria-label="Remove photo">Remove</button>`:''}</div>`).join('')}</div>`:''}
+/* ---------------- auto-check (suggestions only; the teacher decides) ---------------- */
+const nv=x=>{const t=String(x??'').replace(/[₹,\s]/g,'');if(!t)return null;const neg=/^\(.*\)$/.test(t)||/^[-−]/.test(t);const n=parseFloat(t.replace(/[()\-−]/g,''));return isNaN(n)?null:(neg?-n:n)};
+const half=x=>Math.round(x*2)/2;
+function normAcc(t){return String(t||'').toLowerCase().replace(/\(.*?\)/g,' ').replace(/a\/c|\baccount\b|\bdr\b\.?|^\s*(to|by)\b/g,' ').replace(/'s\b/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function jLines(rows){const out=[];for(const r of rows||[]){const p=String(r[1]??'');const d=nv(r[2]),c=nv(r[3]);if(!d&&!c)continue;out.push({side:d?'d':'c',acc:normAcc(p),amt:Math.abs(d||c)})}return out}
+function accSim(a,b){if(!a||!b)return 0;if(a==b)return 1;const A=new Set(a.split(' ')),B=new Set(b.split(' '));let i=0;A.forEach(x=>{if(B.has(x))i++});return i/Math.min(A.size,B.size)}
+function jCheck(model,ans){const M=jLines(model),Sx=jLines(ans);const used=new Set();let hit=0;for(const m of M){let k=-1;Sx.forEach((x,i)=>{if(k<0&&!used.has(i)&&x.side==m.side&&Math.abs(x.amt-m.amt)<1&&accSim(x.acc,m.acc)>=.5)k=i});if(k>=0){used.add(k);hit++}}return{hit,n:M.length,extra:Sx.length-used.size}}
+function kCheck(key,given){if(!Array.isArray(key)||!key.length)return null;let ok=0;const rows=key.map(([l,v],i)=>{const g=nv((given||{})[i]);const c=g!=null&&Math.abs(g-v)<=Math.max(1,Math.abs(v)*.001);if(c)ok++;return{l,v,g,c}});return{ok,n:key.length,rows}}
+function suggest(q,v,given){
+  if(q.qtype=='journal'&&Array.isArray(q.model)&&Array.isArray(v)&&v.length){const r=jCheck(q.model,v);if(!r.n)return null;const m=Math.max(0,half(q.marks*r.hit/r.n-.5*Math.floor(r.extra/2)));return{m,why:`${r.hit} of ${r.n} entry lines match the model answer (account, Dr/Cr side and amount)${r.extra?`; ${r.extra} extra line${r.extra==1?'':'s'}`:''}`}}
+  if(q.qtype=='long'&&Array.isArray(q.key)&&given&&Object.values(given).some(x=>String(x).trim())){const r=kCheck(q.key,given);return{m:half(q.marks*r.ok/r.n),why:`${r.ok} of ${r.n} key figures correct`,rows:r.rows}}
+  return null}
+function kTable(rows){return `<div class="scroll"><table class="rt kt"><thead><tr><th>Key figure</th><th>Answer given</th><th>Correct</th><th></th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.l)}</td><td class="r">${x.g==null?'—':inr(x.g)}</td><td class="r">${inr(x.v)}</td><td>${x.c?'<span class="res-ok">✓</span>':'<span class="res-bad">✗</span>'}</td></tr>`).join('')}</tbody></table></div>`}
+function kfBox(q,a){if(!q.keys||!q.keys.length)return'';const v=a[q.id+'#k']||{};return `<div class="kf"><p class="mute">Key figures (optional): type your final figures here so your answer can be checked quickly. Write a loss or an outflow as a negative number.</p>${q.keys.map((l,i)=>`<label>${esc(l)}<input inputmode="decimal" data-k="${q.id}" data-i="${i}" value="${esc(v[i]??'')}" autocomplete="off"></label>`).join('')}</div>`}
 function photoBox(q){const mine=TK.photos.filter(p=>p.q==q.id);return `${phList(mine,true)}${mine.length<4?`<label class="up">${mine.length?'Add another page':'Or upload a photo of your written answer'}<input type="file" accept="image/*" data-ph="${q.id}"></label>`:''}`}
-function qInput(q){const id=q.id,a=TK.a;
+function qInput(q,st,ph=true){st=st||TK;const id=q.id,a=st.a;
   if(q.qtype=='mcq'||q.qtype=='ar'){const o=q.qtype=='ar'?AR:(q.options||[]);return `<div class="opts">${o.map((x,k)=>`<label class="opt"><input type="radio" name="r${id}" data-q="${id}" value="${k}" ${a[id]===k?'checked':''}><span><b>${'ABCD'[k]}.</b> ${esc(x)}</span></label>`).join('')}</div>`}
-  if(q.qtype=='long')return `<textarea data-q="${id}" rows="7" aria-label="Your answer" placeholder="Type your answer here">${esc(a[id]||'')}</textarea>${photoBox(q)}`;
+  if(q.qtype=='long')return `<textarea data-q="${id}" rows="7" aria-label="Your answer" placeholder="Type your answer here">${esc(a[id]||'')}</textarea>${kfBox(q,a)}${ph?photoBox(q):''}`;
   if(!Array.isArray(a[id]))a[id]=[0,1,2,3].map(()=>['','','','']);
-  return `<div class="scroll"><table class="jt"><thead><tr><th>Date</th><th>Particulars</th><th class="r">Debit ₹</th><th class="r">Credit ₹</th></tr></thead><tbody>${a[id].map((r,ri)=>`<tr>${r.map((c,ci)=>`<td><input data-j="${id}" data-r="${ri}" data-c="${ci}" value="${esc(c)}" ${ci>1?'inputmode="decimal" class="r"':''} aria-label="Row ${ri+1} ${['date','particulars','debit','credit'][ci]}"></td>`).join('')}</tr>`).join('')}</tbody></table></div><button class="btn ghost sm" data-act="addrow" data-id="${id}">+ Add row</button>${photoBox(q)}`}
+  return `<div class="scroll"><table class="jt"><thead><tr><th>Date</th><th>Particulars</th><th class="r">Debit ₹</th><th class="r">Credit ₹</th></tr></thead><tbody>${a[id].map((r,ri)=>`<tr>${r.map((c,ci)=>`<td><input data-j="${id}" data-r="${ri}" data-c="${ci}" value="${esc(c)}" ${ci>1?'inputmode="decimal" class="r"':''} aria-label="Row ${ri+1} ${['date','particulars','debit','credit'][ci]}"></td>`).join('')}</tr>`).join('')}</tbody></table></div><button class="btn ghost sm" data-act="addrow" data-id="${id}">+ Add row</button>${ph?photoBox(q):''}`}
 async function vTake(){
-  if(!TK||TK.id!==V.id){const d=await call('s_start',{p_test:V.id});TK={id:V.id,test:d.test,qs:d.questions,a:d.answers||{},photos:d.photos||[],deadline:d.deadline?Date.parse(d.deadline):0,offset:Date.parse(d.now)-Date.now(),dirty:false,ask:false}}
-  const t=TK.test;
-  return `<section class="wrap nocopy"><div class="tbar"><div><h1>${esc(t.title)}</h1><p class="mute">${TK.qs.length} questions · ${num(t.total)} marks${t.minutes?` · ${t.minutes} minutes. The test submits automatically when time runs out.`:' · not timed.'} Your answers save automatically.</p></div></div>
+  if(!TK||TK.id!==V.id){const d=await call('s_start',{p_test:V.id});TK={id:V.id,test:d.test,qs:d.questions,a:d.answers||{},photos:d.photos||[],deadline:d.deadline?Date.parse(d.deadline):0,readUntil:d.reading_until?Date.parse(d.reading_until):0,offset:Date.parse(d.now)-Date.now(),dirty:false,ask:false};TK.wasReading=reading()}
+  const t=TK.test;const rd=reading();
+  return `<section class="wrap nocopy">${rd?`<div class="readbar" id="readbar">Reading time: read the paper now. You can start writing in <span>--:--</span>.</div>`:''}<div class="tbar"><div><h1>${esc(t.title)}</h1><p class="mute">${TK.qs.length} questions · ${num(t.total)} marks${t.minutes?` · ${t.minutes} minutes. The test submits automatically when time runs out.`:' · not timed.'} Your answers save automatically.</p></div></div>
   ${TK.deadline?`<div class="timer" id="timer"><small>Time left</small><span>--:--</span></div>`:''}<div class="saved" id="saved" hidden></div>
-  ${TK.qs.map((q,i)=>`<article class="q">${qHead(q,i)}<div class="qtext">${rich(q.body)}</div>${qInput(q)}</article>`).join('')}
-  <div class="bar">${TK.ask?`<p><b>Submit now?</b> You can't change your answers after submitting. ${unanswered()}</p><button class="btn" data-act="submit">Yes, submit</button><button class="btn ghost" data-act="unask">Keep working</button>`:`<button class="btn" data-act="ask">Submit test</button><button class="btn ghost" data-act="leave">Save and leave</button>`}</div></section>`}
+  <fieldset class="readfs" ${rd?'disabled':''}>${TK.qs.map((q,i)=>`<article class="q">${qHead(q,i)}<div class="qtext">${rich(q.body)}</div>${qInput(q)}</article>`).join('')}</fieldset>
+  ${rd?'':`<div class="bar">${TK.ask?`<p><b>Submit now?</b> You can't change your answers after submitting. ${unanswered()}</p><button class="btn" data-act="submit">Yes, submit</button><button class="btn ghost" data-act="unask">Keep working</button>`:`<button class="btn" data-act="ask">Submit test</button><button class="btn ghost" data-act="leave">Save and leave</button>`}</div>`}</section>`}
+function reading(){return !!(TK&&TK.readUntil&&Date.now()+TK.offset<TK.readUntil)}
 function unanswered(){const n=TK.qs.filter(q=>{const v=TK.a[q.id];if(q.qtype=='journal')return !(Array.isArray(v)&&v.some(r=>r.some(c=>String(c).trim())))&&!TK.photos.some(p=>p.q==q.id);if(q.qtype=='long')return !(v&&String(v).trim())&&!TK.photos.some(p=>p.q==q.id);return v==null}).length;return n?`<b>${n} question${n==1?' is':'s are'} unanswered.</b>`:''}
-function cleanAns(){const o={};TK.qs.forEach(q=>{const v=TK.a[q.id];if(v==null)return;o[q.id]=q.qtype=='journal'?v.filter(r=>r.some(c=>String(c).trim())):v});return o}
+function cleanAns(){const o={};TK.qs.forEach(q=>{const v=TK.a[q.id];const k=TK.a[q.id+'#k'];if(k&&Object.values(k).some(x=>String(x).trim()))o[q.id+'#k']=k;if(v==null)return;o[q.id]=q.qtype=='journal'?v.filter(r=>r.some(c=>String(c).trim())):v});return o}
 async function autosave(){if(!TK||!TK.dirty||!S)return;TK.dirty=false;try{await call('s_save',{p_test:TK.id,p_answers:cleanAns()});const s=$('#saved');if(s){s.hidden=false;s.textContent='Saved '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}}catch(e){TK&&(TK.dirty=true)}}
 async function doSubmit(){const tk=TK;try{await call('s_submit',{p_test:tk.id,p_answers:cleanAns()});TK=null;V={n:'home',msg:'Submitted. You\'ll see your result once your teacher releases the answers.'};scrollTo(0,0);render()}catch(e){if(e.message!='SESSION_ENDED'){V.msg=errText(e);V.bad=1;render()}}}
-function tick(){if(!TK||!TK.deadline||V.n!='take')return;const left=Math.max(0,TK.deadline-(Date.now()+TK.offset));const el=$('#timer span');if(el){const h=Math.floor(left/3600000),m=Math.floor(left/60000)%60,s=Math.floor(left/1000)%60;el.textContent=(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('#timer').classList.toggle('low',left<300000)}if(!left&&!TK.submitting){TK.submitting=true;doSubmit()}}
+function tick(){if(V.n=='drill'&&DR&&!DR.res){const left=Math.max(0,DR.end-Date.now());const el=$('#timer span');if(el){el.textContent=String(Math.floor(left/60000)).padStart(2,'0')+':'+String(Math.floor(left/1000)%60).padStart(2,'0');$('#timer').classList.toggle('low',left<60000)}if(!left&&!DR.busy){DR.busy=true;A.drillsubmit()}return}
+  if(!TK||V.n!='take')return;
+  if(TK.readUntil){const r=reading();const el=$('#readbar span');if(r&&el){const l=TK.readUntil-(Date.now()+TK.offset);el.textContent=String(Math.floor(l/60000)).padStart(2,'0')+':'+String(Math.floor(l/1000)%60).padStart(2,'0')}if(TK.wasReading&&!r){TK.wasReading=false;render();return}}
+  if(!TK.deadline)return;const left=Math.max(0,TK.deadline-(Date.now()+TK.offset));const el=$('#timer span');if(el){const h=Math.floor(left/3600000),m=Math.floor(left/60000)%60,s=Math.floor(left/1000)%60;el.textContent=(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('#timer').classList.toggle('low',left<300000)}if(!left&&!TK.submitting){TK.submitting=true;doSubmit()}}
 
 function showAns(q,v){if(q.qtype=='mcq'||q.qtype=='ar'){const o=q.qtype=='ar'?AR:(q.options||[]);return v==null||v===''?'<i class="mute">Not answered</i>':`<b>${'ABCD'[v]}.</b> ${esc(o[v])}`}
   if(q.qtype=='long')return v&&String(v).trim()?`<div class="qtext">${esc(v)}</div>`:'<i class="mute">No typed answer</i>';return Array.isArray(v)&&v.length?jtab(v):'<i class="mute">No entries typed</i>'}
 function jtab(rows){return `<div class="scroll"><table class="jt ro"><thead><tr><th>Date</th><th>Particulars</th><th class="r">Debit ₹</th><th class="r">Credit ₹</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="${/^\s*to\b/i.test(r[1])?'to':''}">${esc(String(r[1]??'').trim())}</td><td class="r">${inr(r[2])}</td><td class="r">${inr(r[3])}</td></tr>`).join('')}</tbody></table></div>`}
 function model(q){if(q.qtype=='mcq'||q.qtype=='ar'){const o=q.qtype=='ar'?AR:(q.options||[]);return `<b>${'ABCD'[q.answer]}.</b> ${esc(o[q.answer])}`}return q.qtype=='journal'?jtab(Array.isArray(q.model)?q.model:[]):`<div class="qtext">${rich(q.model||'')}</div>`}
-function review(d,teacher){return d.questions.map((q,i)=>{const v=d.answers[q.id],auto=q.qtype=='mcq'||q.qtype=='ar';const mm=d.manual[q.id]||{};const m=auto?(+d.auto[q.id]||0):mm.m;const has=m!==undefined&&m!==''&&m!==null;
-  const mark=auto?`<span class="chip ${m?'done':'bad'}">${m?'Correct':(v==null?'Not answered':'Incorrect')} · ${num(m)}/${num(q.marks)}</span>`:teacher?`<label class="gm">Marks <input type="number" min="0" max="${q.marks}" step="0.5" data-gm="${q.id}" value="${has?esc(m):''}" inputmode="decimal"> / ${num(q.marks)}</label>`:`<span class="chip ${has?'done':'wait'}">${has?num(m)+'/'+num(q.marks):'Marking pending'}</span>`;
-  const ph=d.photos.filter(p=>p.q==q.id);
-  return `<article class="q">${qHead(q,i)}<div class="qtext">${rich(q.body)}</div><div class="cols"><div><h4>${teacher?"Student's answer":'Your answer'}</h4>${showAns(q,v)}${phList(ph,false)}</div><div class="model"><h4>${auto?'Correct answer':'Model answer'}</h4>${model(q)}${q.explanation?`<p class="expl"><b>Why:</b> ${esc(q.explanation)}</p>`:''}</div></div>
-  <div class="mk">${mark}${teacher&&!auto?`<input class="rm" data-gr="${q.id}" aria-label="Remark" placeholder="Remark for the student (optional)" value="${esc(mm.r||'')}">`:mm.r?`<p class="remark"><b>Teacher's remark:</b> ${esc(mm.r)}</p>`:''}</div></article>`}).join('')}
+function review(d,teacher){return d.questions.map((q,i)=>{const v=d.answers[q.id],given=d.answers[q.id+'#k'],auto=q.qtype=='mcq'||q.qtype=='ar';const mm=d.manual[q.id]||{};const m=auto?(+d.auto[q.id]||0):mm.m;const has=m!==undefined&&m!==''&&m!==null;
+  const sg=auto?null:suggest(q,v,given);
+  const mark=auto?`<span class="chip ${m?'done':'bad'}">${m?'Correct':(v==null?'Not answered':'Incorrect')} · ${num(m)}/${num(q.marks)}</span>`:teacher?`<label class="gm">Marks <input type="number" min="0" max="${q.marks}" step="0.5" data-gm="${q.id}" data-sug="${sg?sg.m:''}" class="${!has&&sg?'pre':''}" value="${has?esc(m):sg?sg.m:''}" inputmode="decimal"> / ${num(q.marks)}</label>${!has&&sg?'<span class="mute">Suggested by auto-check. Change it if needed, then save.</span>':''}`:`<span class="chip ${has?'done':'wait'}">${has?num(m)+'/'+num(q.marks):'Marking pending'}</span>`;
+  const ph=d.photos.filter(p=>p.q==q.id);const stc=Array.isArray(mm.st)?mm.st:[];const tg=Array.isArray(mm.tags)?mm.tags:[];
+  const steps=!auto&&Array.isArray(q.scheme)&&q.scheme.length?`<h4 style="margin-top:12px">Marking steps</h4><ul class="steps">${q.scheme.map(([l,sm],k)=>teacher?`<li><label><input type="checkbox" data-st="${q.id}" data-sm="${sm}" data-i="${k}" ${stc.includes(k)?'checked':''}> ${esc(l)} <span class="mute">(${num(sm)})</span></label></li>`:`<li>${stc.includes(k)?'<span class="ok">✓</span>':'<span class="mute">○</span>'} ${esc(l)} <span class="mute">(${num(sm)})</span></li>`).join('')}</ul>`:'';
+  const chk=sg?`<div class="sug"><span>Auto-check: <b>${num(sg.m)}/${num(q.marks)}</b> · ${esc(sg.why)}</span>${teacher?`<button class="btn ghost sm" data-act="usesug" data-id="${q.id}" data-m="${sg.m}">Use this</button>`:''}</div>${sg.rows?kTable(sg.rows):''}`:'';
+  const tags=!auto&&teacher?`<div class="tags" data-tags="${q.id}">${TAGS.map(t=>`<button class="tag ${tg.includes(t)?'on':''}" data-act="tag" data-t="${esc(t)}" aria-pressed="${tg.includes(t)}">${esc(t)}</button>`).join('')}</div>`:tg.length?`<div class="tags">${tg.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:'';
+  return `<article class="q">${qHead(q,i)}<div class="qtext">${rich(q.body)}</div><div class="cols"><div><h4>${teacher?"Student's answer":'Your answer'}</h4>${showAns(q,v)}${phList(ph,false)}${chk}</div><div class="model"><h4>${auto?'Correct answer':'Model answer'}${q.nv>1?` <span class="mute">· version ${q.v+1} of ${q.nv}</span>`:''}</h4>${model(q)}${q.explanation?`<p class="expl"><b>Why:</b> ${esc(q.explanation)}</p>`:''}${steps}</div></div>
+  <div class="mk">${mark}${teacher&&!auto?`<input class="rm" data-gr="${q.id}" aria-label="Remark" placeholder="Remark for the student (optional)" value="${esc(mm.r||'')}">`:mm.r?`<p class="remark"><b>Teacher's remark:</b> ${esc(mm.r)}</p>`:''}</div>${tags}</article>`}).join('')}
 async function vResult(){const d=await call('s_result',{p_sub:V.id});
   return `<section class="wrap nocopy"><div class="tbar"><div><h1>${esc(d.test.title)}</h1><p class="mute">Submitted ${fmt(d.submitted_at)}</p></div><div class="big">${num(d.score.got)}<small> / ${num(d.total)}</small></div></div>${d.score.pending?'<p class="note">Some answers are still being marked.</p>':''}${review(d,false)}<p><button class="btn ghost" data-act="go" data-n="home">Back to my tests</button></p></section>`}
+
+
+/* ---------------- student: practice, drills, revision, progress ---------------- */
+async function vPractice(){const [h,mis]=await Promise.all([call('s_practice_home'),call('s_mistakes')]);
+  return `<section class="wrap nocopy"><h1>Practice</h1><p class="lead">Practise as much as you like. Each question shows its model answer as soon as you check it, and the figures change when you try a question again. Practice doesn't count towards your test marks.</p>
+  <div class="tools"><button class="btn" data-act="drill" data-ch="">10-minute MCQ drill · all chapters</button></div>
+  <div class="ledger"><table class="stack"><thead><tr><th>Chapter</th><th class="r">Available</th><th class="r">Done</th><th></th></tr></thead><tbody>${h.chapters.map(c=>`<tr><td><b>${c.no}. ${esc(c.name)}</b></td><td class="r">${c.long} long · ${c.mcq} MCQ</td><td class="r">${c.done}</td><td><div class="acts">${c.long?`<button class="btn sm" data-act="pnext" data-ch="${c.no}">Practise a question</button>`:''}${c.mcq?`<button class="btn ghost sm" data-act="drill" data-ch="${c.no}">MCQ drill</button>`:''}</div></td></tr>`).join('')}</tbody></table></div>
+  <h2>Revise my mistakes</h2><p class="lead">Questions from your released tests where you scored less than 60%. Try each one again with new figures.</p>
+  ${mis.length?`<div class="qlist">${mis.map(m=>`<div class="qi nocb"><div><span class="chip">Ch ${m.chapter_no}</span> <span class="chip bad">You scored ${num(m.got)}/${num(m.marks)}</span> <span class="mute">${esc(m.title)}${m.retried?` · tried again ${m.retried}×`:''}</span><p>${esc(m.preview)}…</p></div><div class="acts"><button class="btn sm" data-act="retry" data-id="${m.id}">Try again</button></div></div>`).join('')}</div>`:'<p class="mute">Nothing to revise yet. Questions appear here after your teacher releases a marked test.</p>'}</section>`}
+async function vPQ(){if(!PQ)return vPractice();const q=PQ.q,r=PQ.res;const auto=q.qtype=='mcq'||q.qtype=='ar';
+  let out='';
+  if(r){const full={...q,...r};const v=PQ.a[q.id];
+    if(auto){const ok=v===r.answer;out=`<div class="sug"><b class="${ok?'res-ok':'res-bad'}">${ok?'Correct':'Not quite'}</b></div>`}
+    else{const sg=suggest(full,v,PQ.a[q.id+'#k']);out=sg?`<div class="sug"><span>Auto-check: <b>${num(sg.m)}/${num(q.marks)}</b> · ${esc(sg.why)}</span></div>${sg.rows?kTable(sg.rows):''}`:(PQ.rated==null?`<div class="sug"><span>Compare your answer with the model answer. How did you do?</span><button class="btn sm" data-act="prate" data-f="1">Got it right</button><button class="btn ghost sm" data-act="prate" data-f="0.5">Partly</button><button class="btn ghost sm" data-act="prate" data-f="0">Missed it</button></div>`:'<div class="sug">Thanks. Your practice record is updated.</div>')}
+    out+=`<div class="model" style="margin-top:12px"><h4>${auto?'Correct answer':'Model answer'}</h4>${model(full)}${r.explanation?`<p class="expl"><b>Why:</b> ${esc(r.explanation)}</p>`:''}${Array.isArray(r.scheme)?`<h4 style="margin-top:12px">How marks are given</h4><ul class="steps">${r.scheme.map(([l,m])=>`<li>${esc(l)} <span class="mute">(${num(m)})</span></li>`).join('')}</ul>`:''}</div>`}
+  return `<section class="wrap nocopy"><div class="tbar"><div><h1>${PQ.kind=='retry'?'Try again':'Practice'} · Chapter ${q.chapter_no}</h1><p class="mute">${q.nv>1?`New figures each attempt (version ${q.v+1} of ${q.nv}). `:''}${r?'':'Answer, then check.'}</p></div></div>
+  <article class="q">${qHead(q,0)}<div class="qtext">${rich(q.body)}</div>${r?showAns(q,PQ.a[q.id]):qInput(q,PQ,false)}${out}</article>
+  <div class="bar">${r?`${PQ.kind=='retry'?'':`<button class="btn" data-act="pnext" data-ch="${q.chapter_no}">Next question</button>`}<button class="btn ghost" data-act="go" data-n="practice">Back to practice</button>`:`<button class="btn" data-act="pcheck">Check my answer</button><button class="btn ghost" data-act="go" data-n="practice">Back</button>`}</div></section>`}
+async function vDrill(){if(!DR)return vPractice();const r=DR.res;
+  if(r){const by=Object.fromEntries(r.results.map(x=>[x.id,x]));return `<section class="wrap nocopy"><div class="tbar"><div><h1>Drill result</h1><p class="mute">${DR.title}</p></div><div class="big">${r.got}<small> / ${DR.qs.length}</small></div></div>
+    ${DR.qs.map((q,i)=>{const x=by[q.id]||{};const v=DR.a[q.id];const o=q.qtype=='ar'?AR:(x.options||q.options||[]);return `<article class="q">${qHead(q,i)}<div class="qtext">${rich(q.body)}</div><p><span class="${x.correct?'res-ok':'res-bad'}">${x.correct?'Correct':'Incorrect'}</span> · Your answer: ${v==null?'<i class="mute">not answered</i>':`<b>${'ABCD'[v]}.</b> ${esc(o[v])}`}</p><div class="model"><h4>Correct answer</h4><b>${'ABCD'[x.answer]}.</b> ${esc(o[x.answer])}${x.explanation?`<p class="expl"><b>Why:</b> ${esc(x.explanation)}</p>`:''}</div></article>`}).join('')}
+    <div class="bar"><button class="btn" data-act="drill" data-ch="${DR.ch??''}">Another drill</button><button class="btn ghost" data-act="go" data-n="practice">Back to practice</button></div></section>`}
+  return `<section class="wrap nocopy"><div class="tbar"><div><h1>MCQ drill</h1><p class="mute">${DR.title} · ${DR.qs.length} questions · 10 minutes. It submits itself when time runs out.</p></div></div><div class="timer" id="timer"><small>Time left</small><span>10:00</span></div>
+  ${DR.qs.map((q,i)=>`<article class="q">${qHead(q,i)}<div class="qtext">${rich(q.body)}</div>${qInput(q,DR,false)}</article>`).join('')}
+  <div class="bar"><button class="btn" data-act="drillsubmit">Finish and see answers</button></div></section>`}
+function chart(pts){if(pts.length<2)return '<p class="mute">Your chart appears once two marked tests have been released.</p>';const W=680,H=230,L=40,R=16,T=14,B=30;const x=i=>L+(W-L-R)*i/(pts.length-1),y=v=>T+(H-T-B)*(1-v/100);
+  return `<div class="scroll"><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Test scores in per cent over time">${[0,25,50,75,100].map(g=>`<line class="gl" x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}"/><text x="${L-8}" y="${y(g)+4}" text-anchor="end">${g}%</text>`).join('')}
+  <polyline class="ln" points="${pts.map((p,i)=>`${x(i)},${y(p.y)}`).join(' ')}"/>${pts.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.y)}" r="4.5"><title>${esc(p.l)}: ${p.y.toFixed(0)}%</title></circle>`).join('')}
+  <text x="${L}" y="${H-8}">${esc(fmtD(pts[0].x))}</text><text x="${W-R}" y="${H-8}" text-anchor="end">${esc(fmtD(pts[pts.length-1].x))}</text></svg></div>`}
+function spark(vals){if(!vals||vals.length<2)return '<span class="mute">—</span>';const W=110,H=28;return `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-label="Recent test scores"><polyline points="${vals.map((v,i)=>`${2+(W-4)*i/(vals.length-1)},${2+(H-4)*(1-v/100)}`).join(' ')}"/></svg>`}
+const fmtD=t=>t?new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
+const pc=(g,m)=>m?(g*100/m):null;
+async function vProgress(){const d=await call('s_progress');const done=d.tests.filter(t=>!t.pending&&+t.total>0);const pts=done.map(t=>({x:t.submitted_at,y:t.got*100/t.total,l:t.title}));
+  const avg=done.length?(done.reduce((a,t)=>a+t.got*100/t.total,0)/done.length).toFixed(0)+'%':'—';
+  return `<section class="wrap"><h1>My progress</h1><p class="lead">Scores from tests your teacher has released and marked.</p>
+  <div class="stats"><div><b>${d.tests.length}</b><span>Released tests</span></div><div><b>${avg}</b><span>Average score</span></div><div><b>${d.practice}</b><span>Practice questions done</span></div><div><b>${d.practice_week}</b><span>Practised this week</span></div></div>
+  <h2>Scores over time</h2>${chart(pts)}
+  <div class="ledger" style="margin-top:14px"><table class="stack"><thead><tr><th>Test</th><th>Date</th><th class="r">Marks</th><th class="r">%</th></tr></thead><tbody>${d.tests.slice().reverse().map(t=>`<tr><td>${esc(t.title)}</td><td>${fmtD(t.submitted_at)}</td><td class="r">${num(t.got)}/${num(t.total)}${t.pending?' <span class="chip wait">marking</span>':''}</td><td class="r">${t.total?(t.got*100/t.total).toFixed(0)+'%':''}</td></tr>`).join('')||'<tr><td colspan="4">No released tests yet.</td></tr>'}</tbody></table></div></section>`}
+
+/* ---------------- teacher: dashboard, reports, integrity ---------------- */
+async function vTDash(){const c=V.cls||12;const d=await call('t_dashboard',{p_cls:c});
+  const ch=d.chapters.map(x=>({...x,p:pc(+x.got,+x.mx)}));const weak=ch.filter(x=>x.p!=null).sort((a,b)=>a.p-b.p).slice(0,3);
+  return `<section class="wrap"><h1>Dashboard</h1><p class="lead">Averages from every marked answer in Class ${c} tests.${weak.length?` Weakest chapters: <b>${weak.map(x=>x.no+'. '+esc(x.name)).join(', ')}</b>.`:''}</p><div class="tools">${clsTabs(c)}</div>
+  <h2>Chapters</h2><div class="bars">${ch.map(x=>`<div class="brow"><span>${x.no}. ${esc(x.name)}</span><div class="btrack">${x.p==null?'':`<i style="width:${Math.max(2,x.p).toFixed(0)}%" class="${x.p<50?'low':x.p<70?'mid':''}"></i>`}</div><b>${x.p==null?'—':x.p.toFixed(0)+'%'}</b></div>`).join('')}</div>
+  <h2>Students</h2><div class="ledger"><table class="stack"><thead><tr><th>Student</th><th class="r">Tests</th><th class="r">Average</th><th>Trend</th><th>Weakest chapters</th><th class="r">Practice (30 days)</th><th>Last active</th><th></th></tr></thead><tbody>${d.students.map(u=>`<tr><td><b>${esc(u.name)}</b></td><td class="r">${u.submitted}</td><td class="r">${u.pct==null?'—':(+u.pct).toFixed(0)+'%'}</td><td>${spark((u.trend||[]).map(t=>+t.pct).filter(v=>!isNaN(v)).slice(-10))}</td><td>${(u.weakest||[]).map(w=>`Ch ${w.no} (${(+w.pct).toFixed(0)}%)`).join(', ')||'—'}</td><td class="r">${u.practice30}</td><td>${u.last_active?fmtD(u.last_active):'Never'}</td><td><button class="btn ghost sm" data-act="report" data-id="${u.id}">Report</button></td></tr>`).join('')||'<tr><td colspan="8">No students in this class.</td></tr>'}</tbody></table></div>
+  <h2>Not yet attempted</h2>${d.pending_tests.length?`<div class="ledger"><table class="stack"><thead><tr><th>Test</th><th class="r">Missing</th><th>Students</th></tr></thead><tbody>${d.pending_tests.map(t=>`<tr><td>${esc(t.title)}</td><td class="r">${t.missing}</td><td>${(t.names||[]).map(esc).join(', ')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mute">Every student has attempted every test that others have started.</p>'}
+  <h2>Common mistakes</h2>${d.tags.length?`<div class="tags">${d.tags.map(t=>`<span class="tag">${esc(t.tag)} · ${t.n}</span>`).join('')}</div>`:'<p class="mute">Mistake tags you add while marking are counted here.</p>'}</section>`}
+async function vTReport(){const days=V.days||30;const d=await call('t_report',{p_user:V.id,p_days:days});const st=d.student;
+  const sa=d.student_avg==null?null:+d.student_avg,ca=d.class_avg==null?null:+d.class_avg;
+  const word=p=>p==null?'':p>=75?'Strong':p>=50?'Satisfactory':'Needs work';
+  return `<section class="wrap"><div class="tools noprint"><div class="seg">${[30,60,90].map(n=>`<button class="${n==days?'on':''}" data-act="rdays" data-d="${n}">Last ${n} days</button>`).join('')}</div><button class="btn" data-act="print">Print or save as PDF</button><button class="btn ghost" data-act="go" data-n="t-dash">Back</button></div>
+  <div class="rpt"><h1>Progress report</h1><p class="lead" style="margin-bottom:10px"><b>${esc(st.name)}</b> · Class ${st.cls}${st.batch?' · '+esc(st.batch):''} · ${fmtD(d.from)} to ${fmtD(d.to)}</p>
+  <div class="stats"><div><b>${sa==null?'—':sa.toFixed(0)+'%'}</b><span>Average score</span></div><div><b>${ca==null?'—':ca.toFixed(0)+'%'}</b><span>Class average</span></div><div><b>${d.tests.length}</b><span>Tests taken</span></div><div><b>${d.practice}</b><span>Practice questions</span></div></div>
+  <h2>Tests</h2><table><thead><tr><th>Test</th><th>Date</th><th class="r">Marks</th><th class="r">%</th></tr></thead><tbody>${d.tests.map(t=>`<tr><td>${esc(t.title)}</td><td>${fmtD(t.submitted_at)}</td><td class="r">${t.pending?'Being marked':num(t.got)+'/'+num(t.total)}</td><td class="r">${t.pending||!+t.total?'':(t.got*100/t.total).toFixed(0)+'%'}</td></tr>`).join('')||'<tr><td colspan="4">No tests in this period.</td></tr>'}</tbody></table>
+  <h2>Chapter-wise performance</h2><table><thead><tr><th>Chapter</th><th class="r">Score</th><th>Comment</th></tr></thead><tbody>${d.chapters.map(c=>{const p=pc(+c.got,+c.mx);return `<tr><td>${c.no}. ${esc(c.name)}</td><td class="r">${p==null?'—':p.toFixed(0)+'%'}</td><td>${word(p)}</td></tr>`}).join('')||'<tr><td colspan="3">No marked answers yet.</td></tr>'}</tbody></table>
+  ${d.tags.length?`<h2>Areas to work on</h2><p>${d.tags.map(t=>`${esc(t.tag)} (${t.n})`).join(' · ')}</p>`:''}
+  ${d.missed.length?`<h2>Tests not attempted</h2><p>${d.missed.map(esc).join(', ')}</p>`:''}
+  <h2>Teacher's remarks</h2><div class="remarks" contenteditable="true" aria-label="Teacher's remarks"></div></div></section>`}
+async function vTInteg(){const d=await call('t_integrity',{p_test:V.id});
+  return `<section class="wrap"><h1>Answer checks · ${esc(V.title||'')}</h1><p class="lead">Signals worth a closer look, not proof. Each student sees their own figures and option order, so copied answers usually come out wrong.</p>
+  <h2>Very quick submissions</h2>${d.fast.length?`<div class="ledger"><table class="stack"><thead><tr><th>Student</th><th class="r">Minutes taken</th></tr></thead><tbody>${d.fast.map(f=>`<tr><td>${esc(f.name)}</td><td class="r">${(+f.minutes).toFixed(1)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mute">None.</p>'}
+  <h2>Similar answers</h2>${d.pairs.length?`<div class="ledger"><table class="stack"><thead><tr><th>Students</th><th class="r">Typed answers alike</th><th class="r">Same wrong MCQ choices</th></tr></thead><tbody>${d.pairs.map(p=>`<tr><td>${esc(p.a)} and ${esc(p.b)}</td><td class="r">${p.text_sim==null?'—':(p.text_sim*100).toFixed(0)+'%'}</td><td class="r">${p.same_wrong}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mute">No pairs stand out.</p>'}
+  <p><button class="btn ghost" data-act="go" data-n="t-tests">Back to tests</button></p></section>`}
+function download(name,obj){const b=new Blob([JSON.stringify(obj)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 
 /* ---------------- photos ---------------- */
 const PH={};
@@ -285,17 +410,20 @@ function shrink(f){return new Promise((ok,no)=>{const r=new FileReader();r.onerr
 /* ---------------- teacher ---------------- */
 async function vTHome(){const d=await call('t_overview');
   return `<section class="wrap"><h1>Overview</h1><p class="lead">${d.pending?`${d.pending} submission${d.pending==1?' is':'s are'} waiting for your marks.`:'Everything submitted so far is marked.'} Students see correct answers only for tests you release.</p>
-  <div class="stats">${[[d.students,'Active students'],[d.online,'Online in last 15 min'],[d.pending,'Waiting for marks'],[d.released,'Tests released'],[d.questions,'Questions in bank']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+  ${!d.last_backup||Date.now()-Date.parse(d.last_backup)>7*864e5?`<div class="bar"><p><b>${d.last_backup?'Last backup '+fmtD(d.last_backup)+'.':'No backup yet.'}</b> Download a backup at least once a week and keep it on your computer or Google Drive.</p><button class="btn" data-act="backup">Download backup</button></div>`:`<p class="mute">Last backup ${fmtD(d.last_backup)}.</p>`}
+  <div class="stats">${[[d.students,'Active students'],[d.online,'Online in last 15 min'],[d.pending,'Waiting for marks'],[d.released,'Tests released'],[d.practice_week,'Practice answers this week'],[d.questions,'Questions in bank']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
   ${d.sharing.length?`<h2>Possible password sharing</h2><p class="lead">These accounts signed in while already signed in elsewhere 3 or more times in the last 30 days.</p><div class="ledger"><table class="stack"><thead><tr><th>Student</th><th class="r">Times</th></tr></thead><tbody>${d.sharing.map(s=>`<tr><td>${esc(s.name)} <span class="mute">· ${esc(s.username)}</span></td><td class="r">${s.n}</td></tr>`).join('')}</tbody></table></div>`:''}
   <h2>Recent sign-ins</h2><div class="ledger"><table class="stack"><thead><tr><th>When</th><th>Who</th><th>Device</th></tr></thead><tbody>${d.logins.map(l=>`<tr><td>${fmt(l.at)}</td><td>${esc(l.name)}</td><td>${esc(l.device||'')}${l.replaced?' <span class="chip bad">Ended an earlier session</span>':''}</td></tr>`).join('')||'<tr><td colspan="3">No sign-ins yet.</td></tr>'}</tbody></table></div></section>`}
 const clsTabs=c=>`<div class="seg">${[11,12].map(x=>`<button class="${x==c?'on':''}" data-act="cls" data-c="${x}">Class ${x}</button>`).join('')}</div>`;
 let CHAPS=null;async function chaps(force){if(!CHAPS||force)CHAPS=await call('t_chapters');return CHAPS}
 const chName=(c,n)=>(CHAPS||[]).find(x=>x.cls==c&&x.no==n)?.name||('Chapter '+n);
 async function vTTests(){const c=V.cls||11;await chaps();const d=await call('t_tests',{p_cls:c});const ts=d.tests;
-  const row=t=>`<tr class="${t.published?'':'off'}"><td><b>${esc(t.title)}</b>${t.minutes?` <span class="mute">· ${t.minutes} min</span>`:''}${t.published?'':' <span class="chip none">Hidden from students</span>'}</td><td class="r">${t.qcount}</td><td class="r">${num(t.total)}</td><td class="r">${t.submitted} of ${d.students}</td><td class="r">${t.marked}</td><td><button class="sw ${t.released?'on':''}" data-act="rel" data-id="${t.id}" data-v="${!t.released}" aria-pressed="${t.released}"><i></i>${t.released?'Released':'Hidden'}</button></td><td><div class="acts"><button class="btn ghost sm" data-act="edtest" data-id="${t.id}">Edit</button></div></td></tr>`;
+  const row=t=>`<tr class="${t.published?'':'off'}"><td><b>${esc(t.title)}</b>${t.minutes?` <span class="mute">· ${t.minutes} min</span>`:''}${t.published?'':' <span class="chip none">Hidden from students</span>'}</td><td class="r">${t.qcount}</td><td class="r">${num(t.total)}</td><td class="r">${t.submitted} of ${d.students}</td><td class="r">${t.marked}</td><td><button class="sw ${t.released?'on':''}" data-act="rel" data-id="${t.id}" data-v="${!t.released}" aria-pressed="${t.released}"><i></i>${t.released?'Released':'Hidden'}</button></td><td><div class="acts"><button class="btn ghost sm" data-act="edtest" data-id="${t.id}">Edit</button>${t.submitted>1?`<button class="btn ghost sm" data-act="integ" data-id="${t.id}" data-t="${esc(t.title)}">Checks</button>`:''}</div></td></tr>`;
   const mk=ts.filter(t=>t.kind=='mock'),ch=ts.filter(t=>t.kind=='chapter');const groups=[...new Set(ch.map(t=>t.chapter_no))].sort((a,b)=>a-b);
   return `<section class="wrap"><h1>Tests and answer release</h1><p class="lead">Switch a test to <b>Released</b> when you're ready for students to see the correct answers, model answers and their marks. You can hide it again at any time.</p>
   <div class="tools">${clsTabs(c)}<button class="btn" data-act="newtest">+ New test</button></div>
+  <details class="bar" style="display:block"><summary><b>Build a mock paper automatically</b> <span class="mute">· picks questions in the CBSE pattern (80 marks), preferring ones not used in other tests</span></summary>
+  <form class="form" id="f-mock" style="margin-top:12px"><label>Title<input id="mk-title" required value="Mock Paper · ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'})}"></label><label>Time (minutes)<input id="mk-min" type="number" min="10" value="180"></label><label>Reading time (minutes)<input id="mk-read" type="number" min="0" value="15"></label><div class="row"><button class="btn">Build Class ${c} paper</button></div></form></details>
   <div class="ledger"><table class="stack"><thead><tr><th>Test</th><th class="r">Qs</th><th class="r">Marks</th><th class="r">Submitted</th><th class="r">Marked</th><th>Answers</th><th></th></tr></thead><tbody>
   ${mk.length?`<tr class="grp"><td colspan="7">Mock exams</td></tr>`+mk.map(row).join(''):''}
   ${groups.map(g=>`<tr class="grp"><td colspan="7">Chapter ${g} · ${esc(chName(c,g))}</td></tr>`+ch.filter(t=>t.chapter_no==g).map(row).join('')).join('')}
@@ -303,20 +431,21 @@ async function vTTests(){const c=V.cls||11;await chaps();const d=await call('t_t
 async function vTTest(){const c=V.cls||11;await chaps();
   if(!V.t){V.t=V.id?await call('t_test_get',{p_id:V.id}):{cls:c,kind:'chapter',chapter_no:V.ch||1,title:'',minutes:null,published:true,qids:[]};V.bank=await call('t_questions',{p_cls:V.t.cls,p_chapter:null});V.fch=V.t.kind=='chapter'?V.t.chapter_no:0}
   const t=V.t,bank=V.bank,sel=t.qids;const byId=Object.fromEntries(bank.map(q=>[q.id,q]));const tot=sel.reduce((a,id)=>a+(+byId[id]?.marks||0),0);
-  const list=bank.filter(q=>!V.fch||q.chapter_no==V.fch);const cl=(CHAPS||[]).filter(x=>x.cls==t.cls);
+  const list=bank.filter(q=>q.pool!='practice'&&(!V.fch||q.chapter_no==V.fch));const cl=(CHAPS||[]).filter(x=>x.cls==t.cls);
   return `<section class="wrap"><h1>${V.id?'Edit test':'New test'} · Class ${t.cls}</h1>
   <form class="form" id="f-test"><label>Title<input id="tt-title" required value="${esc(t.title)}" placeholder="e.g. Chapter 3 · Set 2"></label>
   <label>Type<select id="tt-kind"><option value="chapter" ${t.kind=='chapter'?'selected':''}>Chapter test</option><option value="mock" ${t.kind=='mock'?'selected':''}>Mock exam</option></select></label>
   <label>Chapter (for chapter tests)<select id="tt-ch">${cl.map(x=>`<option value="${x.no}" ${x.no==t.chapter_no?'selected':''}>${x.no}. ${esc(x.name)}</option>`).join('')}</select></label>
   <label>Time limit in minutes (blank = untimed)<input id="tt-min" type="number" min="1" value="${t.minutes??''}"></label>
+  <label>Reading time in minutes (0 = none)<input id="tt-read" type="number" min="0" value="${t.reading_minutes??0}"></label>
   <label class="row" style="align-items:center"><input type="checkbox" id="tt-pub" ${t.published?'checked':''}> Visible to students</label></form>
   <h2>Questions in this test <span class="mute">· ${sel.length} selected · ${num(tot)} marks</span></h2>
   ${sel.length?`<div class="qlist">${sel.map((id,i)=>{const q=byId[id];return q?`<div class="qi nocb"><div><span class="chip">Ch ${q.chapter_no}</span> <span class="chip none">${TY[q.qtype]} · ${num(q.marks)}m</span><p>${i+1}. ${esc(q.body.slice(0,220))}${q.body.length>220?'…':''}</p></div><div class="acts"><button class="btn ghost sm" data-act="mv" data-i="${i}" data-d="-1" aria-label="Move up">↑</button><button class="btn ghost sm" data-act="mv" data-i="${i}" data-d="1" aria-label="Move down">↓</button><button class="btn ghost sm danger" data-act="unsel" data-id="${id}">Remove</button></div></div>`:''}).join('')}</div>`:'<p class="mute">No questions selected yet. Pick them from the bank below.</p>'}
   <h2>Pick from the question bank</h2><div class="tools"><label>Chapter <select id="tt-fch"><option value="0">All chapters</option>${cl.map(x=>`<option value="${x.no}" ${x.no==V.fch?'selected':''}>${x.no}. ${esc(x.name)} (${x.questions})</option>`).join('')}</select></label>
   <span class="mute">Quick pick:</span><label>MCQ/A–R <input id="rp-a" type="number" min="0" value="10" style="width:80px"></label><label>Long/Journal <input id="rp-b" type="number" min="0" value="3" style="width:80px"></label><button class="btn ghost sm" data-act="randpick">Add at random</button></div>
-  <div class="qlist">${list.map(q=>`<label class="qi"><input type="checkbox" data-pick="${q.id}" ${sel.includes(q.id)?'checked':''}><div><span class="chip">Ch ${q.chapter_no}</span> <span class="chip none">${TY[q.qtype]} · ${num(q.marks)}m · ${esc(q.difficulty)}</span>${q.used?` <span class="mute">in ${q.used} test${q.used==1?'':'s'}</span>`:''}<p>${esc(q.body.slice(0,260))}${q.body.length>260?'…':''}</p></div><span></span></label>`).join('')||'<p class="mute" style="padding:12px 16px;margin:0">No questions in this chapter yet.</p>'}</div>
+  <div class="qlist">${list.map(q=>`<label class="qi"><input type="checkbox" data-pick="${q.id}" ${sel.includes(q.id)?'checked':''}><div><span class="chip">Ch ${q.chapter_no}</span> <span class="chip none">${TY[q.qtype]} · ${num(q.marks)}m · ${esc(q.difficulty)}</span>${q.pool=='reserve'?' <span class="chip">Reserve</span>':''}${q.nv>1?` <span class="mute">${q.nv} versions</span>`:''}${q.used?` <span class="mute">in ${q.used} test${q.used==1?'':'s'}</span>`:''}<p>${esc(q.body.slice(0,260))}${q.body.length>260?'…':''}</p></div><span></span></label>`).join('')||'<p class="mute" style="padding:12px 16px;margin:0">No questions in this chapter yet.</p>'}</div>
   <div class="bar sticky"><button class="btn" data-act="savetest">Save test</button><button class="btn ghost" data-act="go" data-n="t-tests">Cancel</button>${V.id?`<button class="btn ghost danger" data-act="deltest" data-confirm style="margin-left:auto">Delete test</button>`:''}</div></section>`}
-function readTestForm(){const t=V.t;t.title=$('#tt-title').value;t.kind=$('#tt-kind').value;t.chapter_no=+$('#tt-ch').value;t.minutes=$('#tt-min').value?+$('#tt-min').value:null;t.published=$('#tt-pub').checked}
+function readTestForm(){const t=V.t;t.title=$('#tt-title').value;t.kind=$('#tt-kind').value;t.chapter_no=+$('#tt-ch').value;t.minutes=$('#tt-min').value?+$('#tt-min').value:null;t.reading_minutes=+($('#tt-read')?.value||0);t.published=$('#tt-pub').checked}
 async function vTSubs(){const all=await call('t_subs');const f=V.f||'needs';const list=all.filter(s=>f=='all'?true:f=='needs'?s.needs:!s.submitted_at);
   return `<section class="wrap"><h1>Marking</h1><p class="lead">MCQs and assertion–reason questions are marked automatically. Long answers and journal entries need your marks.</p>
   <div class="tools"><div class="seg">${[['needs','Needs marks'],['all','All'],['open','In progress']].map(([k,l])=>`<button class="${f==k?'on':''}" data-act="subf" data-f="${k}">${l} (${all.filter(s=>k=='all'?true:k=='needs'?s.needs:!s.submitted_at).length})</button>`).join('')}</div></div>
@@ -335,14 +464,15 @@ async function vTUsers(){const st=await call('t_students');const c=V.cls||0;cons
   <label>Class<select id="u-cls"><option ${e?.cls==11?'selected':''}>11</option><option ${e?.cls==12?'selected':''}>12</option></select></label><label>Batch (optional)<input id="u-batch" value="${esc(e?.batch||'')}" placeholder="e.g. Morning"></label>
   <div class="row"><button class="btn">${e?'Save changes':'Create login'}</button>${e?`<button class="btn ghost" data-act="uncancel">Cancel</button><button class="btn ghost danger" data-act="deluser" data-id="${e.id}" data-confirm style="margin-left:auto">Delete student and their work</button>`:''}</div></form>`})()}</section>`}
 function qSummary(q){return `<details><summary>Show answer</summary><div class="model" style="margin-top:6px">${model(q)}${q.explanation?`<p class="expl"><b>Why:</b> ${esc(q.explanation)}</p>`:''}</div></details>`}
-async function vTQs(){const c=V.cls||11;const cl=(await chaps(true)).filter(x=>x.cls==c);const ch=V.ch||0;const list=await call('t_questions',{p_cls:c,p_chapter:ch||null});const tf=V.tf||'';const shown=list.filter(q=>!tf||q.qtype==tf);
+async function vTQs(){const c=V.cls||11;const cl=(await chaps(true)).filter(x=>x.cls==c);const ch=V.ch||0;const list=await call('t_questions',{p_cls:c,p_chapter:ch||null});const tf=V.tf||'';const pf=V.pf||'';const shown=list.filter(q=>(!tf||q.qtype==tf)&&(!pf||q.pool==pf));
   return `<section class="wrap"><h1>Question bank</h1><p class="lead">All questions for Class ${c}, by chapter. Put questions into tests from <b>Tests &amp; answers</b>. Students never see answers until a test is released.</p>
   <div class="tools">${clsTabs(c)}<label>Chapter <select id="qf-ch"><option value="0">All chapters</option>${cl.map(x=>`<option value="${x.no}" ${x.no==ch?'selected':''}>${x.no}. ${esc(x.name)} (${x.questions})</option>`).join('')}</select></label>
   <label>Type <select id="qf-t"><option value="">All</option>${Object.entries(TY).map(([k,v])=>`<option value="${k}" ${tf==k?'selected':''}>${v}</option>`).join('')}</select></label>
+  <label>Group <select id="qf-p"><option value="">All</option>${[['bank','In tests / bank'],['reserve','Reserve for mock builder'],['practice','Practice only']].map(([k,l])=>`<option value="${k}" ${pf==k?'selected':''}>${l}</option>`).join('')}</select></label>
   <button class="btn" data-act="newq">+ New question</button><button class="btn ghost" data-act="go" data-n="t-import">Bulk import</button></div>
   ${ch?`<form class="tools" id="f-chname"><label>Chapter name <input id="ch-name" value="${esc(chName(c,ch))}" style="min-width:280px"></label><button class="btn ghost sm">Rename</button></form>`:''}
   <p class="mute">${shown.length} question${shown.length==1?'':'s'}</p>
-  <div class="qlist">${shown.map(q=>`<div class="qi nocb"><div><span class="chip">Ch ${q.chapter_no}</span> <span class="chip none">${TY[q.qtype]} · ${num(q.marks)} mark${q.marks==1?'':'s'} · ${esc(q.difficulty)}</span>${q.used?` <span class="mute">in ${q.used} test${q.used==1?'':'s'}</span>`:''}<div class="qtext">${rich(q.body)}</div>${q.qtype=='mcq'?`<ol type="A" style="margin:6px 0">${(q.options||[]).map(o=>`<li>${esc(o)}</li>`).join('')}</ol>`:''}${qSummary(q)}</div><div class="acts"><button class="btn ghost sm" data-act="edq" data-id="${q.id}">Edit</button><button class="btn ghost sm danger" data-act="delq" data-id="${q.id}" data-confirm>Delete</button></div></div>`).join('')||'<p class="mute" style="padding:12px 16px;margin:0">No questions here yet.</p>'}</div></section>`}
+  <div class="qlist">${shown.map(q=>`<div class="qi nocb"><div><span class="chip">Ch ${q.chapter_no}</span> <span class="chip none">${TY[q.qtype]} · ${num(q.marks)} mark${q.marks==1?'':'s'} · ${esc(q.difficulty)}</span>${q.pool!='bank'?` <span class="chip">${q.pool=='practice'?'Practice':'Reserve'}</span>`:''}${q.nv>1?` <span class="mute">${q.nv} versions (each student gets one)</span>`:''}${q.used?` <span class="mute">in ${q.used} test${q.used==1?'':'s'}</span>`:''}<div class="qtext">${rich(q.body)}</div>${q.qtype=='mcq'?`<ol type="A" style="margin:6px 0">${(q.options||[]).map(o=>`<li>${esc(o)}</li>`).join('')}</ol>`:''}${qSummary(q)}</div><div class="acts"><button class="btn ghost sm" data-act="edq" data-id="${q.id}">Edit</button><button class="btn ghost sm danger" data-act="delq" data-id="${q.id}" data-confirm>Delete</button></div></div>`).join('')||'<p class="mute" style="padding:12px 16px;margin:0">No questions here yet.</p>'}</div></section>`}
 const jToText=m=>(Array.isArray(m)?m:[]).map(r=>r.map(x=>String(x??'')).join(' | ')).join('\n');
 const textToJ=s=>s.split('\n').filter(l=>l.trim()).map(l=>{const p=l.split('|').map(x=>x.trim());return[p[0]||'',p[1]||'',(p[2]||'').replace(/[,₹\s]/g,''),(p[3]||'').replace(/[,₹\s]/g,'')]});
 async function vTQ(){const c=V.cls||11;const cl=(await chaps()).filter(x=>x.cls==c);let q=V.q;if(!q){q=V.id?(await call('t_questions',{p_cls:c,p_chapter:null})).find(x=>x.id==V.id):{cls:c,chapter_no:V.ch||1,qtype:'mcq',marks:1,body:'',options:['','','',''],answer:0,model:'',explanation:'',difficulty:'medium'};V.q=q}
@@ -368,8 +498,11 @@ function vTImport(){return `<section class="wrap"><h1>Bulk import questions</h1>
   <form class="form" id="f-import"><label class="full">Load from a .json file (optional)<input type="file" id="imp-file" accept=".json,application/json"></label><label class="full">Questions<textarea id="imp" rows="14" required spellcheck="false"></textarea></label><div class="row"><button class="btn">Import</button><button class="btn ghost" data-act="go" data-n="t-qs">Back</button></div></form></section>`}
 function vAcct(){return `<section class="wrap"><h1>Account</h1><p class="lead">Signed in as <b>${esc(S.name)}</b> (<code>${esc(S.username)}</code>).</p>
   <h2>Change password</h2><form class="form" id="f-pw"><label>Current password<input id="pw-old" type="password" autocomplete="current-password" required></label><label>New password<input id="pw-new" type="password" autocomplete="new-password" minlength="6" required></label><label>Repeat new password<input id="pw-new2" type="password" autocomplete="new-password" minlength="6" required></label><div class="row"><button class="btn">Change password</button></div></form>
-  ${S.role=='teacher'?`<h2>Storage</h2><p class="lead">Answer photos take the most space. Remove photos from submissions older than a number of days (marks and typed answers are kept).</p><form class="tools" id="f-purge"><label>Older than <input id="pg-d" type="number" min="30" value="180" style="width:100px"> days</label><button class="btn ghost" data-confirm>Remove old photos</button></form>`:''}</section>`}
-const VIEWS={login:vLogin,home:vHome,take:vTake,result:vResult,acct:vAcct,'t-home':vTHome,'t-tests':vTTests,'t-test':vTTest,'t-subs':vTSubs,'t-grade':vTGrade,'t-users':vTUsers,'t-qs':vTQs,'t-q':vTQ,'t-import':vTImport};
+  ${S.role=='teacher'?`<h2>Storage</h2><p class="lead">Answer photos take the most space. Remove photos from submissions older than a number of days (marks and typed answers are kept).</p><form class="tools" id="f-purge"><label>Older than <input id="pg-d" type="number" min="30" value="180" style="width:100px"> days</label><button class="btn ghost" data-confirm>Remove old photos</button></form>
+  <h2>Backup</h2><p class="lead">Downloads everything (students, questions, tests, answers and marks, but not photos or passwords) as one file. Keep it safe; it contains students' work.</p><p><button class="btn" data-act="backup">Download backup</button></p>
+  <h2>End of the school year</h2><p class="lead">Class 12 students are disabled and labelled as passed out (their work is kept). Class 11 students move to Class 12. All tests are set back to <b>Hidden</b> so the new batch doesn't see answers. Download a backup first.</p>
+  <form class="form" id="f-yearend"><label>Label for passed-out students<input id="ye-label" value="Passed out ${new Date().getFullYear()}"></label><label class="row" style="align-items:center"><input type="checkbox" id="ye-ok" required> I have downloaded a backup and want to do this now</label><div class="row"><button class="btn danger">Close the school year</button></div></form>`:''}</section>`}
+const VIEWS={login:vLogin,home:vHome,take:vTake,result:vResult,acct:vAcct,practice:vPractice,pq:vPQ,drill:vDrill,progress:vProgress,'t-dash':vTDash,'t-report':vTReport,'t-integ':vTInteg,'t-home':vTHome,'t-tests':vTTests,'t-test':vTTest,'t-subs':vTSubs,'t-grade':vTGrade,'t-users':vTUsers,'t-qs':vTQs,'t-q':vTQ,'t-import':vTImport};
 
 /* ---------------- actions ---------------- */
 const go=(v)=>{V=v;scrollTo(0,0);return render()};
@@ -383,7 +516,7 @@ const A={
  unask:()=>{TK.ask=false;render()},
  submit:b=>{b.disabled=true;TK.submitting=true;autosave().finally(doSubmit)},
  leave:async()=>{TK.dirty=true;await autosave();TK=null;go({n:'home',msg:'Your answers are saved. Continue any time before submitting.'})},
- addrow:d=>{TK.a[d.id].push(['','','','']);TK.dirty=true;render()},
+ addrow:d=>{const st=ST();st.a[d.id].push(['','','','']);st.dirty=true;render()},
  phdel:async d=>{try{await call('s_photo_del',{p_photo:d.id});TK.photos=TK.photos.filter(p=>p.id!=d.id);render()}catch(e){}},
  cls:d=>{const n=V.n;go({n,cls:+d.c})},
  ucls:d=>go({n:'t-users',cls:+d.c}),
@@ -392,14 +525,14 @@ const A={
  edtest:d=>go({n:'t-test',id:d.id,cls:V.cls||11}),
  unsel:d=>{readTestForm();V.t.qids=V.t.qids.filter(x=>x!=d.id);render()},
  mv:d=>{readTestForm();const a=V.t.qids,i=+d.i,j=i+ +d.d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];render()},
- randpick:()=>{readTestForm();const pool=V.bank.filter(q=>(!V.fch||q.chapter_no==V.fch)&&!V.t.qids.includes(q.id));const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+ randpick:()=>{readTestForm();const pool=V.bank.filter(q=>q.pool!='practice'&&(!V.fch||q.chapter_no==V.fch)&&!V.t.qids.includes(q.id));const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
    const a=sh(pool.filter(q=>q.qtype=='mcq'||q.qtype=='ar')).slice(0,+$('#rp-a').value||0),b=sh(pool.filter(q=>q.qtype=='long'||q.qtype=='journal')).slice(0,+$('#rp-b').value||0);V.t.qids.push(...a.map(q=>q.id),...b.map(q=>q.id));render()},
  savetest:async()=>{readTestForm();const t=V.t;if(!t.title.trim())return flash('Please give the test a title.',1);if(!t.qids.length)return flash('Please pick at least one question.',1);
    const cls=t.cls;await call('t_test_save',{p:{...t,chapter_no:t.kind=='chapter'?t.chapter_no:null}});go({n:'t-tests',cls,msg:'Test saved.'})},
  deltest:async()=>{const cls=V.t.cls;await call('t_test_delete',{p_id:V.id});go({n:'t-tests',cls,msg:'Test deleted.'})},
  subf:d=>go({n:'t-subs',f:d.f}),
  grade:d=>go({n:'t-grade',id:d.id}),
- savegrade:async()=>{const m={};$$('[data-gm]').forEach(el=>{m[el.dataset.gm]={m:el.value.trim(),r:$(`[data-gr="${el.dataset.gm}"]`)?.value||''}});await call('t_grade',{p_sub:V.id,p_manual:m});go({n:'t-subs',msg:'Marks saved.'})},
+ savegrade:async()=>{const m={};$$('[data-gm]').forEach(el=>{const id=el.dataset.gm;m[id]={m:el.value.trim(),r:$(`[data-gr="${id}"]`)?.value||'',st:$$(`[data-st="${id}"]`).filter(x=>x.checked).map(x=>+x.dataset.i),tags:$$(`[data-tags="${id}"] .tag.on`).map(x=>x.dataset.t),sug:el.dataset.sug===''?null:+el.dataset.sug}});await call('t_grade',{p_sub:V.id,p_manual:m});go({n:'t-subs',msg:'Marks saved.'})},
  reattempt:async d=>{await call('t_reattempt',{p_sub:d.id});flash('Done. The student can now take this test again.')},
  kick:async d=>{await call('t_kick',{p_user:d.id});flash('Signed out.')},
  resetpw:async d=>{const p=genpw();const r=await call('t_set_password',{p_user:d.id,p_new:p});if(r.error)return flash(MSG[r.error],1);V.newpw=[d.u,p];V.msg='';render()},
@@ -409,6 +542,21 @@ const A={
  deluser:async d=>{await call('t_student_delete',{p_user:d.id});V.edit=null;flash('Student deleted.')},
  newq:()=>go({n:'t-q',cls:V.cls||11,ch:V.ch||1}),
  edq:d=>go({n:'t-q',cls:V.cls||11,id:d.id,ch:V.ch}),
+ pnext:async d=>{const q=await call('s_practice_next',{p_ch:+d.ch,p_skip:PQ&&PQ.q?PQ.q.id:null});PQ={q,a:{},res:null,kind:'practice'};if(q.qtype=='journal')PQ.a[q.id]=[0,1,2,3].map(()=>['','','','']);go({n:'pq'})},
+ retry:async d=>{const q=await call('s_retry',{p_q:d.id});PQ={q,a:{},res:null,kind:'retry'};if(q.qtype=='journal')PQ.a[q.id]=[0,1,2,3].map(()=>['','','','']);go({n:'pq'})},
+ pcheck:async b=>{const q=PQ.q;const r=await call('s_practice_check',{p_q:q.id,p_v:q.v,p_kind:PQ.kind});PQ.res=r;const full={...q,...r};const v=PQ.a[q.id];let sc=null;
+   if(q.qtype=='mcq'||q.qtype=='ar')sc=v===r.answer?q.marks:0;else{const sg=suggest(full,v,PQ.a[q.id+'#k']);if(sg)sc=sg.m}
+   if(sc!=null){PQ.rated=sc;call('s_practice_rate',{p_log:r.log,p_score:sc}).catch(()=>{})}else PQ.rated=null;render()},
+ prate:async d=>{const sc=half(PQ.q.marks*+d.f);PQ.rated=sc;await call('s_practice_rate',{p_log:PQ.res.log,p_score:sc});render()},
+ drill:async d=>{const ch=d.ch===''||d.ch==null?null:+d.ch;const qs=await call('s_drill_start',{p_ch:ch});if(!qs.length)return flash('There are no MCQs to drill on yet for this chapter.',1);DR={qs,a:{},ch,title:ch?'Chapter '+ch:'All chapters',end:Date.now()+600000,res:null};go({n:'drill'})},
+ drillsubmit:async()=>{if(!DR||DR.res)return;const ans={};DR.qs.forEach(q=>{ans[q.id]=DR.a[q.id]??-1});DR.res=await call('s_drill_check',{p_answers:ans});DR.busy=false;scrollTo(0,0);render()},
+ tag:(d,b)=>{b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'))},
+ usesug:d=>{const g=$(`[data-gm="${d.id}"]`);if(g){g.value=d.m;g.classList.remove('pre')}},
+ report:d=>go({n:'t-report',id:d.id,days:30,cls:V.cls}),
+ rdays:d=>{V.days=+d.d;render()},
+ print:()=>window.print(),
+ integ:d=>go({n:'t-integ',id:d.id,title:d.t,cls:V.cls}),
+ backup:async(d,b)=>{if(b){b.disabled=true;b.textContent='Preparing…'}const r=await call('t_backup');download(`accounts-backup-${new Date().toISOString().slice(0,10)}.json`,r);flash('Backup downloaded. Keep the file somewhere safe.')},
  delq:async d=>{const r=await call('t_question_delete',{p_id:d.id});if(r.error)return flash(MSG[r.error],1);flash('Question deleted.')},
 };
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;e.preventDefault();
@@ -417,12 +565,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   try{await A[b.dataset.act]?.(b.dataset,b)}catch(err){if(err.message!='SESSION_ENDED')flash(errText(err),1)}});
 document.addEventListener('click',e=>{const im=e.target.closest('.phs.big img');if(im&&im.src){const d=$('#dlg');d.innerHTML=`<img src="${im.src}" alt="Answer photo, full size">`;d.showModal()}});
 $('#dlg').addEventListener('click',()=>$('#dlg').close());
-document.addEventListener('input',e=>{const el=e.target;if(!TK||V.n!='take')return;if(el.dataset.j){TK.a[el.dataset.j][+el.dataset.r][+el.dataset.c]=el.value;TK.dirty=true}else if(el.dataset.q&&el.type!='radio'){TK.a[el.dataset.q]=el.value;TK.dirty=true}});
+document.addEventListener('input',e=>{const el=e.target;const st=ST();if(!st)return;if(el.dataset.j){st.a[el.dataset.j][+el.dataset.r][+el.dataset.c]=el.value;st.dirty=true}else if(el.dataset.k){(st.a[el.dataset.k+'#k']=st.a[el.dataset.k+'#k']||{})[el.dataset.i]=el.value;st.dirty=true}else if(el.dataset.q&&el.type!='radio'){st.a[el.dataset.q]=el.value;st.dirty=true}});
 document.addEventListener('change',async e=>{const el=e.target;
-  if(TK&&V.n=='take'&&el.type=='radio'&&el.dataset.q){TK.a[el.dataset.q]=+el.value;TK.dirty=true;autosave()}
+  if(el.type=='radio'&&el.dataset.q&&ST()){const st=ST();st.a[el.dataset.q]=+el.value;st.dirty=true;if(st===TK)autosave()}
+  if(el.dataset.st){const id=el.dataset.st;const t=$$(`[data-st="${id}"]`).filter(x=>x.checked).reduce((a,x)=>a+ +x.dataset.sm,0);const g=$(`[data-gm="${id}"]`);if(g){g.value=t;g.classList.remove('pre')}}
   if(TK&&el.dataset.ph&&el.files&&el.files[0]){const lab=el.closest('label');lab.firstChild.textContent='Uploading… ';try{const data=await shrink(el.files[0]);const r=await call('s_photo_add',{p_test:TK.id,p_question:el.dataset.ph,p_data:data});PH[r.id]=data;TK.photos.push({id:r.id,q:el.dataset.ph});render()}catch(err){if(err.message!='SESSION_ENDED')flash(errText(err),1)}}
   if(el.id=='qf-ch'){V.ch=+el.value;render()}
   if(el.id=='qf-t'){V.tf=el.value;render()}
+  if(el.id=='qf-p'){V.pf=el.value;render()}
   if(el.id=='tt-fch'){readTestForm();V.fch=+el.value;render()}
   if(el.dataset.pick){readTestForm();const id=el.dataset.pick;if(el.checked){if(!V.t.qids.includes(id))V.t.qids.push(id)}else V.t.qids=V.t.qids.filter(x=>x!=id);render()}
   if(el.id=='q-type')$('#f-q').dataset.t=el.value;
@@ -440,11 +590,14 @@ const FORMS={
  'f-import':async()=>{let items;try{items=JSON.parse($('#imp').value)}catch(e){return flash('That is not valid JSON: '+e.message,1)}if(!Array.isArray(items))items=[items];
    const bad=items.findIndex(x=>!x.cls||!x.ch||!TY[x.type]||!x.q);if(bad>=0)return flash(`Item ${bad+1} is missing cls, ch, type or q.`,1);
    let n=0;for(let i=0;i<items.length;i+=100){const r=await call('t_import',{items:items.slice(i,i+100)});n+=r.imported}go({n:'t-qs',cls:items[0].cls,msg:`Imported ${n} questions.`})},
+ 'f-mock':async()=>{const c=V.cls||11;const r=await call('t_build_mock',{p_cls:c,p_title:$('#mk-title').value,p_minutes:+$('#mk-min').value||null,p_reading:+$('#mk-read').value||0});
+   go({n:'t-test',id:r.id,cls:c,msg:`Built ${r.questions} questions for ${num(r.total)} marks. It is hidden from students until you tick "Visible to students" and save.${r.missing.length?' Some slots could not be filled from the bank; add questions by hand.':''}`})},
+ 'f-yearend':async()=>{const r=await call('t_year_end',{p_label:$('#ye-label').value});flash(`Done. ${r.archived} Class 12 students marked as passed out, ${r.promoted} moved from Class 11 to 12, ${r.unreleased} tests hidden again.`)},
  'f-chname':async()=>{await call('t_chapter_save',{p_cls:V.cls||11,p_no:V.ch,p_name:$('#ch-name').value});flash('Chapter renamed.')},
  'f-pw':async()=>{if($('#pw-new').value!==$('#pw-new2').value)return flash('The two new passwords don\'t match.',1);const r=await call('change_password',{p_old:$('#pw-old').value,p_new:$('#pw-new').value});if(r.error)return flash(MSG[r.error],1);flash('Password changed.')},
  'f-purge':async()=>{const r=await call('t_purge_photos',{p_days:+$('#pg-d').value||180});flash(`Removed ${r.deleted} photo${r.deleted==1?'':'s'}.`)}};
 document.addEventListener('submit',async e=>{e.preventDefault();const f=FORMS[e.target.id];if(!f)return;V.msg='';try{await f()}catch(err){if(err.message!='SESSION_ENDED')flash(errText(err),1)}});
-const locked=()=>S&&S.role=='student'&&(V.n=='take'||V.n=='result');
+function locked(){return !!(S&&S.role=='student'&&LOCKV.includes(V.n))}
 ['contextmenu','copy','cut','selectstart','dragstart'].forEach(ev=>document.addEventListener(ev,e=>{if(locked()&&!(e.target.closest&&e.target.closest('input,textarea')))e.preventDefault()}));
 document.addEventListener('keydown',e=>{if(!locked())return;const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&['c','x','a','p','s','u'].includes(k)&&!(e.target.closest&&e.target.closest('input,textarea'))){e.preventDefault()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)autosave();else if(S)api('ping',{p_token:S.token}).catch(()=>{})});
