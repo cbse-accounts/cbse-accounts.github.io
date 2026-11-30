@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accounts Practice</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Accounts Practice — ledger-book look: green cover, ruled pages, red margin rules */
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f4,#0e1512);--paper:light-dark(#ffffff,#16201b);--ink:light-dark(#14211b,#e6eee9);--mute:light-dark(#566860,#9db0a5);--green:#1d4d3a;--g2:light-dark(#23704f,#7ad3a6);--rule:light-dark(#dbe7e0,#28362f);--red:light-dark(#c8371e,#ff7a62);--tint:light-dark(#e8f3ed,#1b2a23);--amber:light-dark(#8f5a00,#f0b65a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h2{font-size:20px;margin:28px 0 10px;font-weight:700}
+h3{font-size:17px;margin:22px 0 8px}
+h4{font-size:13px;margin:0 0 6px;color:var(--mute);font-weight:600}
+code{font-size:14px;background:var(--tint);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+.lead{color:var(--mute);margin:0 0 18px;max-width:72ch}
+.mute{color:var(--mute);font-size:14px}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(4vw,16px) 40px}
+.top{background:var(--green);color:#fff;padding:12px max(4vw,16px) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.brand b{font-size:20px;font-weight:800;margin-right:10px}
+.brand span{opacity:.85;font-size:14px}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.who span{font-weight:600;margin-right:4px}
+.top nav{grid-column:1/-1;display:flex;gap:2px;overflow-x:auto}
+.top nav button{flex:none;background:none;border:0;color:#fff;opacity:.8;font-family:inherit;font-size:15px;font-weight:600;padding:12px 14px;border-radius:8px 8px 0 0;cursor:pointer;white-space:nowrap;min-height:44px}
+.top nav button.on{background:var(--bg);color:var(--ink);opacity:1}
+.btn{font-family:inherit;font-weight:600;font-size:15px;background:var(--green);color:#fff;border:1px solid var(--green);border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.15)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--g2);border-color:var(--rule)}
+.btn.light{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff}
+.btn.sm{padding:6px 12px;min-height:38px;font-size:14px}
+.btn.danger{color:var(--red)}
+.btn.armed{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ledger{background:var(--paper);border:1px solid var(--rule);border-radius:10px;overflow:hidden;background-image:linear-gradient(90deg,transparent 8px,var(--red) 8px 10px,transparent 10px 13px,var(--red) 13px 15px,transparent 15px);background-repeat:no-repeat;margin-bottom:8px}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;font-weight:600;color:var(--mute);text-align:left;padding:10px 12px;border-bottom:2px solid var(--rule)}
+td{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:middle}
+.ledger th:first-child,.ledger td:first-child{padding-left:28px}
+tbody tr:last-child td{border-bottom:0}
+.r{text-align:right}
+td.r{font-variant-numeric:tabular-nums}
+tr.off td{opacity:.55}
+tr.grp td{background:var(--tint);font-weight:700;font-size:14px;padding-top:8px;padding-bottom:8px}
+.acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--tint);color:var(--g2);white-space:nowrap}
+.chip.wait{background:color-mix(in srgb,var(--amber) 15%,transparent);color:var(--amber)}
+.chip.bad{background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red)}
+.chip.none{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--mute)}
+.chip.done{background:var(--g2);color:var(--paper)}
+.q{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:18px 20px 18px 34px;margin:14px 0;background-image:linear-gradient(90deg,transparent 14px,var(--red) 14px 16px,transparent 16px 19px,var(--red) 19px 21px,transparent 21px);background-repeat:no-repeat}
+.qh{display:flex;gap:10px;align-items:baseline;margin-bottom:8px;flex-wrap:wrap}
+.qn{font-weight:800;font-size:18px}
+.qt{font-size:13px;color:var(--mute)}
+.qm{margin-left:auto;font-size:13px;font-weight:700;color:var(--g2);white-space:nowrap}
+.qtext{margin-bottom:12px;max-width:80ch;white-space:pre-wrap}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;cursor:pointer;min-height:44px}
+.opt:has(input:checked){border-color:var(--g2);background:var(--tint)}
+.opt input{margin-top:4px;accent-color:var(--green);width:18px;height:18px;flex:none}
+textarea,input,select{font-family:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid color-mix(in srgb,var(--mute) 45%,transparent);border-radius:8px;padding:10px 12px;width:100%}
+input[type=radio],input[type=checkbox],input[type=file]{width:auto}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--green)}
+.scroll{overflow-x:auto}
+.jt{margin:4px 0 8px}
+.jt th{padding:8px}
+.jt td{padding:0;border:1px solid var(--rule)}
+.jt input{border:0;border-radius:0;padding:9px 8px;background:transparent;min-width:80px}
+.jt td:nth-child(2) input{min-width:230px}
+.jt.ro td{padding:7px 10px}
+.jt.ro td.to{padding-left:36px}
+.up{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--g2);font-weight:600;cursor:pointer;flex-wrap:wrap}
+.up input{font-size:14px;padding:6px;border-style:dashed}
+.phs{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.ph{position:relative}
+.ph img{display:block;height:120px;border-radius:6px;border:1px solid var(--rule);background:var(--tint)}
+.ph button{position:absolute;top:4px;right:4px}
+.phs.big img{height:auto;max-width:100%;max-height:none;cursor:zoom-in}
+.phs.big .ph{flex:1 1 300px}
+.tbar{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:8px}
+.timer{position:fixed;right:16px;bottom:16px;z-index:5;font-weight:800;font-size:30px;font-variant-numeric:tabular-nums;background:var(--green);color:#fff;padding:10px 18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.timer small{display:block;font-size:12px;font-weight:600;opacity:.85}
+.timer.low{background:var(--red)}
+.saved{position:fixed;left:16px;bottom:16px;z-index:5;font-size:13px;background:var(--paper);border:1px solid var(--rule);padding:6px 12px;border-radius:99px;color:var(--mute)}
+.big{font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big small{font-size:20px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.model{background:var(--tint);border-radius:8px;padding:12px 14px}
+.cols>div:first-child{padding:12px 0}
+.mk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.gm{display:flex;gap:6px;align-items:center;font-weight:600;white-space:nowrap}
+.gm input{width:90px}
+.rm{flex:1;min-width:200px}
+.remark{margin:0;font-size:15px}
+.expl{margin-top:8px;font-size:15px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0;padding:14px 16px;background:var(--paper);border:1px solid var(--rule);border-radius:10px}
+.bar p{margin:0;flex-basis:100%}
+.sticky{position:sticky;bottom:0;z-index:4;box-shadow:0 -6px 16px rgba(0,0,0,.08)}
+.note{background:var(--tint);border-left:4px solid var(--g2);padding:10px 14px;border-radius:6px;margin:0 0 14px}
+.note.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--paper))}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.stats div{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.stats b{display:block;font-size:34px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{color:var(--mute);font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:10px;padding:3px;background:var(--paper)}
+.seg button{font-family:inherit;font-size:15px;font-weight:600;border:0;background:none;color:var(--mute);padding:8px 16px;border-radius:8px;min-height:40px;cursor:pointer}
+.seg button.on{background:var(--green);color:#fff}
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.tools label{display:flex;gap:8px;align-items:center;font-weight:600;white-space:nowrap}
+.tools select{max-width:340px}
+.sw{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-weight:600;font-size:14px;background:none;border:0;color:var(--mute);cursor:pointer;min-height:44px;padding:0;white-space:nowrap}
+.sw i{width:42px;height:24px;border-radius:12px;background:color-mix(in srgb,var(--mute) 40%,transparent);position:relative;transition:background .2s;flex:none}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw.on{color:var(--g2)}
+.sw.on i{background:var(--g2)}
+.sw.on i::after{transform:translateX(18px)}
+@media (prefers-reduced-motion:reduce){.sw i,.sw i::after{transition:none}}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px;align-items:end;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.form label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.form .full{grid-column:1/-1}
+.form .row{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+fieldset{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin:0;display:grid;gap:6px}
+legend{font-size:14px;font-weight:600;padding:0 4px}
+.form .optin{display:flex;align-items:center;gap:10px}
+.optin input[type=radio]{width:20px;height:20px;flex:none;accent-color:var(--green)}
+.f-mcq,.f-ar,.f-long,.f-journal{display:none!important}
+[data-t=mcq] .f-mcq,[data-t=ar] .f-ar,[data-t=long] .f-long,[data-t=journal] .f-journal{display:grid!important}
+.qlist{background:var(--paper);border:1px solid var(--rule);border-radius:10px}
+.qi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 16px;border-bottom:1px solid var(--rule)}
+.qi:last-child{border-bottom:0}
+.qi p{margin:6px 0 0;white-space:pre-wrap}
+.qi details{margin-top:6px;font-size:15px}
+.qi summary{cursor:pointer;color:var(--g2);font-weight:600;font-size:14px}
+.qi.nocb{grid-template-columns:minmax(0,1fr) auto}
+.login{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);max-width:1000px;margin:6vh auto 24px;padding:0 16px}
+.cover{background:var(--green);color:#fff;border-radius:14px 0 0 14px;padding:48px 40px 48px 64px;position:relative;overflow:hidden;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.cover::before{content:"";position:absolute;inset:18px 18px 18px 46px;border:1.5px solid rgba(255,255,255,.35);border-radius:8px}
+.cover::after{content:"";position:absolute;left:0;top:0;bottom:0;width:30px;background:rgba(0,0,0,.25)}
+.cover h1{font-size:clamp(34px,5vw,52px);color:#fff;margin:0}
+.cover p{margin:0;opacity:.9;position:relative}
+.plate{position:absolute;top:56px;left:64px;right:40px;display:grid;gap:9px}
+.plate i{display:block;height:2px;background:rgba(255,255,255,.14)}
+.plate i:nth-child(3n){width:62%}
+.login .card{border-radius:0 14px 14px 0;align-content:start;grid-template-columns:1fr;padding:40px 32px 32px 56px;background-image:linear-gradient(90deg,transparent 26px,var(--red) 26px 28px,transparent 28px 31px,var(--red) 31px 33px,transparent 33px);background-repeat:no-repeat}
+.login .card h2{margin:0 0 4px;font-size:24px}
+.foot{color:var(--mute);font-size:13px;border-top:1px solid var(--rule);padding-top:16px}
+.wmk{position:fixed;inset:0;pointer-events:none;z-index:3;background-image:var(--wm)}
+.nocopy .qtext,.nocopy .model{user-select:none;-webkit-user-select:none}
+.loading{padding:60px 0;text-align:center;color:var(--mute)}
+dialog{border:0;border-radius:12px;padding:0;max-width:min(96vw,1100px);background:var(--paper);color:var(--ink)}
+dialog img{display:block;max-width:100%;max-height:88vh}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+pre.fmt{background:var(--tint);padding:12px;border-radius:8px;font-size:13px;overflow-x:auto}
+@media(max-width:700px){.login{grid-template-columns:1fr;margin:16px auto}.cover{border-radius:14px 14px 0 0;min-height:220px;padding:32px 28px 28px 56px}.plate{top:40px;left:56px}.login .card{border-radius:0 0 14px 14px}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px 10px 28px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:3px 0;text-align:right;flex-wrap:wrap}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;text-align:left}.stack td:empty{display:none}.stack tr.grp{padding-left:28px}.stack tr.grp td::before{content:none}.ledger td:first-child{padding-left:0}.cols{grid-template-columns:1fr}.top{grid-template-columns:1fr}.who{justify-content:flex-start}.big{font-size:36px}.timer{font-size:24px}.qi{grid-template-columns:auto minmax(0,1fr)}.qi>.acts{grid-column:1/-1;justify-content:flex-start}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead?.rows[0]?.cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<div id="app"><div class="loading">Loading…</div></div>
+<div class="wmk" id="wmk" hidden></div>
+<dialog id="dlg"></dialog>
+<script>
+{
+/* ======== CONFIG: filled in at deployment ======== */
+const CFG={url:'https://grtvieviaokaexynpwbt.supabase.co',key:'sb_publishable_tup6f9vnS6xjOzrm3eY2wA_VVXyIm9W'};
+
+const AR=["Both A and R are true, and R is the correct explanation of A","Both A and R are true, but R is not the correct explanation of A","A is true, but R is false","A is false, but R is true"];
+const TY={mcq:'MCQ',ar:'Assertion–Reason',long:'Long answer',journal:'Journal entries'};
+const MSG={BAD_LOGIN:'Wrong username or password.',LOCKED:'Too many wrong attempts. Please try again in 15 minutes.',DISABLED:'This account is disabled. Please contact your teacher.',USERNAME_TAKEN:'That username is already taken.',TOO_SHORT:'Password must be at least 6 characters.',BAD_OLD:'Your current password is not correct.',IN_USE:'Students have already attempted a test with this question, so it can\'t be deleted. Remove it from future tests instead.',ALREADY_SUBMITTED:'You have already submitted this test.',NOT_RELEASED:'Answers for this test have not been released yet.',TOO_MANY_PHOTOS:'You can upload up to 4 photos per question.',BAD_IMAGE:'That image could not be used. Try a smaller photo.',NOT_OPEN:'This test is no longer open.',NOT_FOUND:'Not found. It may have been removed.',FORBIDDEN:'You don\'t have access to that.',ALREADY_SET_UP:'The teacher account already exists. Please sign in.',TOO_SHORT8:'Password must be at least 8 characters.',BAD_USERNAME:'Username: 3–30 lowercase letters, numbers, dots or underscores.'};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>t?new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+const inr=v=>v===''||v==null||isNaN(+v)||String(v).trim()===''?esc(v):(+v).toLocaleString('en-IN');
+const num=v=>+v%1?(+v).toFixed(1):+v;
+const genpw=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let s='';const r=crypto.getRandomValues(new Uint8Array(8));r.forEach(x=>s+=a[x%a.length]);return s};
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+let S=LS.get('ap_session'),V={n:'login'},TK=null,rid=0;
+function devName(){const a=navigator.userAgent;const os=/Android/.test(a)?'Android':/iPhone|iPad/.test(a)?'iPhone/iPad':/Windows/.test(a)?'Windows':/Mac/.test(a)?'Mac':/Linux/.test(a)?'Linux':'device';const br=/Edg\//.test(a)?'Edge':/Chrome\//.test(a)?'Chrome':/Firefox\//.test(a)?'Firefox':/Safari\//.test(a)?'Safari':'Browser';return `${br} on ${os}`}
+
+async function api(fn,args={}){
+  let r;try{r=await fetch(`${CFG.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:Object.assign({apikey:CFG.key,'Content-Type':'application/json'},CFG.key.startsWith('sb_')?{}:{Authorization:'Bearer '+CFG.key}),body:JSON.stringify(args)})}catch(e){throw new Error('NETWORK')}
+  const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){d=t}
+  if(!r.ok){const m=(d&&d.message)||'ERROR';if(m=='SESSION_ENDED'&&S){ended();throw new Error('SESSION_ENDED')}throw new Error(m)}
+  return d}
+const call=(fn,args={})=>api(fn,{p_token:S.token,...args});
+const errText=e=>MSG[e.message]||(e.message=='NETWORK'?'Could not reach the server. Check your internet connection and try again.':'Something went wrong: '+e.message);
+
+function ended(){S=null;LS.del('ap_session');TK=null;V={n:'login',bad:1,msg:'You were signed out because your account was signed in on another device (or your teacher signed you out). Only one login is allowed at a time.'};render()}
+
+/* ---------------- rendering ---------------- */
+function header(){const t=S.role=='teacher';const nav=t?[['t-home','Overview'],['t-tests','Tests & answers'],['t-subs','Marking'],['t-users','Students'],['t-qs','Question bank'],['acct','Account']]:[['home','My tests'],['acct','Account']];
+  const on=n=>V.n==n||(n=='t-subs'&&V.n=='t-grade')||(n=='t-tests'&&V.n=='t-test')||(n=='t-qs'&&(V.n=='t-q'||V.n=='t-import'))||(n=='home'&&(V.n=='take'||V.n=='result'));
+  return `<header class="top"><div class="brand"><b>Accounts Practice</b><span>${t?'Teacher':'Class '+esc(S.cls)}</span></div><div class="who"><span>${esc(S.name)}</span><button class="btn light sm" data-act="logout">Sign out</button></div><nav>${nav.map(([n,l])=>`<button class="${on(n)?'on':''}" data-act="go" data-n="${n}">${l}</button>`).join('')}</nav></header>`}
+async function render(){
+  const my=++rid;const u=S;
+  if(!u)V.n='login';else if(u.role=='student'&&!['home','take','result','acct'].includes(V.n))V.n='home';else if(u.role=='teacher'&&['login','home','take','result'].includes(V.n))V.n='t-home';
+  const app=$('#app');
+  app.innerHTML=(u?header():'')+(u&&V.msg?`<div class="wrap" style="padding-bottom:0"><p class="note ${V.bad?'bad':''}">${esc(V.msg)}</p></div>`:'')+`<main id="main"><div class="loading">Loading…</div></main>`;
+  let html;try{html=await VIEWS[V.n]()}catch(e){if(e.message=='SESSION_ENDED')return;html=`<section class="wrap"><p class="note bad">${esc(errText(e))}</p><button class="btn ghost" data-act="go" data-n="${u?(u.role=='teacher'?'t-home':'home'):'login'}">Back</button></section>`}
+  if(my!==rid)return;
+  $('#main').innerHTML=html+(u?`<footer class="wrap foot">Accounts Practice · CBSE Class 11 &amp; 12</footer>`:'');
+  const wm=$('#wmk');const show=u&&u.role=='student'&&(V.n=='take'||V.n=='result');wm.hidden=!show;
+  if(show)wm.style.setProperty('--wm',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='280' height='170'><text x='20' y='100' transform='rotate(-22 140 85)' font-family='sans-serif' font-size='14' fill='rgba(128,128,128,.16)'>${esc(u.name+' · '+u.username)}</text></svg>`)}")`);
+  loadPhotos();tick();if(V.after){const f=V.after;V.after=null;f()}}
+
+/* ---------------- login ---------------- */
+async function vLogin(){let setup=false;try{setup=await api('needs_setup')}catch(e){}
+  const cover=`<div class="cover"><div class="plate">${'<i></i>'.repeat(9)}</div><h1>Accounts Practice</h1><p>CBSE Accountancy · Class 11 and Class 12</p><p>Chapter tests, mock exams and marked answers.</p></div>`;
+  if(setup)return `<section class="login">${cover}<form class="form card" id="f-setup"><h2>Set up the teacher account</h2><p class="mute" style="margin:0">This appears only once, before the teacher account exists. Choose the teacher's sign-in details.</p>${V.msg?`<p class="note ${V.bad?'bad':''}">${esc(V.msg)}</p>`:''}
+  <label>Teacher's name<input id="su-name" required placeholder="e.g. Mrs. Sharma"></label><label>Username<input id="su-user" required autocapitalize="none" spellcheck="false" pattern="[a-z0-9._]{3,30}" placeholder="e.g. teacher"></label><label>Password (at least 8 characters)<input id="su-pw" type="password" autocomplete="new-password" minlength="8" required></label><label>Repeat password<input id="su-pw2" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn">Create teacher account</button></form></section>`;
+  return `<section class="login">${cover}
+<form class="form card" id="f-login"><h2>Sign in</h2>${V.msg?`<p class="note ${V.bad?'bad':''}">${esc(V.msg)}</p>`:''}
+<label>Username<input id="lg-u" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label>Password<input id="lg-p" type="password" autocomplete="current-password" required></label><button class="btn" id="lg-b">Sign in</button>
+<p class="mute" style="margin:0">Your teacher gives you your username and password. Signing in here signs you out on any other device.</p></form></section>`}
+
+/* ---------------- student ---------------- */
+function stStatus(t){
+  if(!t.qcount)return['none','No questions yet',''];
+  if(!t.sub_id)return['','Not attempted',`<button class="btn sm" data-act="start" data-id="${t.id}">Start</button>`];
+  if(!t.submitted_at)return['wait','In progress',`<button class="btn sm" data-act="start" data-id="${t.id}">Continue</button>`];
+  if(!t.released)return['wait','Submitted · awaiting release',''];
+  return['done',`Result ${num(t.score.got)}/${num(t.total)}${t.score.pending?' · marking':''}`,`<button class="btn ghost sm" data-act="result" data-id="${t.sub_id}">View result</button>`]}
+function stTable(rows,chap){return `<div class="ledger"><table class="stack"><thead><tr><th>Test</th><th class="r">Questions</th><th class="r">Marks</th><th>Status</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`}
+function stRow(t){const[st,lab,act]=stStatus(t);return `<tr><td><b>${esc(t.title)}</b>${t.minutes?` <span class="mute">· ${t.minutes} min, timed</span>`:''}</td><td class="r">${t.qcount}</td><td class="r">${num(t.total)}</td><td><span class="chip ${st}">${lab}</span></td><td class="r">${act}</td></tr>`}
+async function vHome(){const d=await call('s_home');const ts=d.tests||[];const mk=ts.filter(t=>t.kind=='mock');const ch=ts.filter(t=>t.kind=='chapter');
+  const byCh=(d.chapters||[]).map(c=>[c,ch.filter(t=>t.chapter_no==c.no)]).filter(([c,l])=>l.length);
+  const done=ts.filter(t=>t.submitted_at).length;
+  return `<section class="wrap"><h1>Hello, ${esc(S.name.split(' ')[0])}</h1><p class="lead">Class ${esc(S.cls)} · ${ts.length} tests available · ${done} submitted. Each test can be submitted once. Correct answers and marks appear only after your teacher releases them.</p>
+  ${mk.length?`<h2>Mock exams</h2>${stTable(mk.map(stRow).join(''))}`:''}
+  <h2>Chapter tests</h2>${byCh.length?stTable(byCh.map(([c,l])=>`<tr class="grp"><td colspan="5">Chapter ${c.no} · ${esc(c.name)}</td></tr>`+l.map(stRow).join('')).join('')):'<p class="mute">No chapter tests yet.</p>'}</section>`}
+
+function qHead(q,i){return `<div class="qh"><span class="qn">Q${i+1}</span><span class="qt">${TY[q.qtype]}</span><span class="qm">${num(q.marks)} mark${q.marks==1?'':'s'}</span></div>`}
+function phList(ids,del){return ids.length?`<div class="phs ${del?'':'big'}">${ids.map(p=>`<div class="ph"><img data-photo="${esc(p.id)}" alt="Uploaded answer page">${del?`<button class="btn sm danger" data-act="phdel" data-id="${esc(p.id)}" data-confirm aria-label="Remove photo">Remove</button>`:''}</div>`).join('')}</div>`:''}
+function photoBox(q){const mine=TK.photos.filter(p=>p.q==q.id);return `${phList(mine,true)}${mine.length<4?`<label class="up">${mine.length?'Add another page':'Or upload a photo of your written answer'}<input type="file" accept="image/*" data-ph="${q.id}"></label>`:''}`}
+function qInput(q){const id=q.id,a=TK.a;
+  if(q.qtype=='mcq'||q.qtype=='ar'){const o=q.qtype=='ar'?AR:(q.options||[]);return `<div class="opts">${o.map((x,k)=>`<label class="opt"><input type="radio" name="r${id}" data-q="${id}" value="${k}" ${a[id]===k?'checked':''}><span><b>${'ABCD'[k]}.</b> ${esc(x)}</span></label>`).join('')}</div>`}
+  if(q.qtype=='long')return `<textarea data-q="${id}" rows="7" aria-label="Your answer" placeholder="Type your answer here">${esc(a[id]||'')}</textarea>${photoBox(q)}`;
+  if(!Array.isArray(a[id]))a[id]=[0,1,2,3].map(()=>['','','','']);
+  return `<div class="scroll"><table class="jt"><thead><tr><th>Date</th><th>Particulars</th><th class="r">Debit ₹</th><th class="r">Credit ₹</th></tr></thead><tbody>${a[id].map((r,ri)=>`<tr>${r.map((c,ci)=>`<td><input data-j="${id}" data-r="${ri}" data-c="${ci}" value="${esc(c)}" ${ci>1?'inputmode="decimal" class="r"':''} aria-label="Row ${ri+1} ${['date','particulars','debit','credit'][ci]}"></td>`).join('')}</tr>`).join('')}</tbody></table></div><button class="btn ghost sm" data-act="addrow" data-id="${id}">+ Add row</button>${photoBox(q)}`}
+async function vTake(){
+  if(!TK||TK.id!==V.id){const d=await call('s_start',{p_test:V.id});TK={id:V.id,test:d.test,qs:d.questions,a:d.answers||{},photos:d.photos||[],deadline:d.deadline?Date.parse(d.deadline):0,offset:Date.parse(d.now)-Date.now(),dirty:false,ask:false}}
+  const t=TK.test;
+  return `<section class="wrap nocopy"><div class="tbar"><div><h1>${esc(t.title)}</h1><p class="mute">${TK.qs.length} questions · ${num(t.total)} marks${t.minutes?` · ${t.minutes} minutes. The test submits automatically when time runs out.`:' · not timed.'} Your answers save automatically.</p></div></div>
+  ${TK.deadline?`<div class="timer" id="timer"><small>Time left</small><span>--:--</span></div>`:''}<div class="saved" id="saved" hidden></div>
+  ${TK.qs.map((q,i)=>`<article class="q">${qHead(q,i)}<div class="qtext">${esc(q.body)}</div>${qInput(q)}</article>`).join('')}
+  <div class="bar">${TK.ask?`<p><b>Submit now?</b> You can't change your answers after submitting. ${unanswered()}</p><button class="btn" data-act="submit">Yes, submit</button><button class="btn ghost" data-act="unask">Keep working</button>`:`<button class="btn" data-act="ask">Submit test</button><button class="btn ghost" data-act="leave">Save and leave</button>`}</div></section>`}
+function unanswered(){const n=TK.qs.filter(q=>{const v=TK.a[q.id];if(q.qtype=='journal')return !(Array.isArray(v)&&v.some(r=>r.some(c=>String(c).trim())))&&!TK.photos.some(p=>p.q==q.id);if(q.qtype=='long')return !(v&&String(v).trim())&&!TK.photos.some(p=>p.q==q.id);return v==null}).length;return n?`<b>${n} question${n==1?' is':'s are'} unanswered.</b>`:''}
+function cleanAns(){const o={};TK.qs.forEach(q=>{const v=TK.a[q.id];if(v==null)return;o[q.id]=q.qtype=='journal'?v.filter(r=>r.some(c=>String(c).trim())):v});return o}
+async function autosave(){if(!TK||!TK.dirty||!S)return;TK.dirty=false;try{await call('s_save',{p_test:TK.id,p_answers:cleanAns()});const s=$('#saved');if(s){s.hidden=false;s.textContent='Saved '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}}catch(e){TK&&(TK.dirty=true)}}
+async function doSubmit(){const tk=TK;try{await call('s_submit',{p_test:tk.id,p_answers:cleanAns()});TK=null;V={n:'home',msg:'Submitted. You\'ll see your result once your teacher releases the answers.'};scrollTo(0,0);render()}catch(e){if(e.message!='SESSION_ENDED'){V.msg=errText(e);V.bad=1;render()}}}
+function tick(){if(!TK||!TK.deadline||V.n!='take')return;const left=Math.max(0,TK.deadline-(Date.now()+TK.offset));const el=$('#timer span');if(el){const h=Math.floor(left/3600000),m=Math.floor(left/60000)%60,s=Math.floor(left/1000)%60;el.textContent=(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('#timer').classList.toggle('low',left<300000)}if(!left&&!TK.submitting){TK.submitting=true;doSubmit()}}
+
+function showAns(q,v){if(q.qtype=='mcq'||q.qtype=='ar'){const o=q.qtype=='ar'?AR:(q.options||[]);return v==null||v===''?'<i class="mute">Not answered</i>':`<b>${'ABCD'[v]}.</b> ${esc(o[v])}`}
+  if(q.qtype=='long')return v&&String(v).trim()?`<div class="qtext">${esc(v)}</div>`:'<i class="mute">No typed answer</i>';return Array.isArray(v)&&v.length?jtab(v):'<i class="mute">No entries typed</i>'}
+function jtab(rows){return `<div class="scroll"><table class="jt ro"><thead><tr><th>Date</th><th>Particulars</th><th class="r">Debit ₹</th><th class="r">Credit ₹</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="${/^\s*to\b/i.test(r[1])?'to':''}">${esc(String(r[1]??'').trim())}</td><td class="r">${inr(r[2])}</td><td class="r">${inr(r[3])}</td></tr>`).join('')}</tbody></table></div>`}
+function model(q){if(q.qtype=='mcq'||q.qtype=='ar'){const o=q.qtype=='ar'?AR:(q.options||[]);return `<b>${'ABCD'[q.answer]}.</b> ${esc(o[q.answer])}`}return q.qtype=='journal'?jtab(Array.isArray(q.model)?q.model:[]):`<div class="qtext">${esc(q.model||'')}</div>`}
+function review(d,teacher){return d.questions.map((q,i)=>{const v=d.answers[q.id],auto=q.qtype=='mcq'||q.qtype=='ar';const mm=d.manual[q.id]||{};const m=auto?(+d.auto[q.id]||0):mm.m;const has=m!==undefined&&m!==''&&m!==null;
+  const mark=auto?`<span class="chip ${m?'done':'bad'}">${m?'Correct':(v==null?'Not answered':'Incorrect')} · ${num(m)}/${num(q.marks)}</span>`:teacher?`<label class="gm">Marks <input type="number" min="0" max="${q.marks}" step="0.5" data-gm="${q.id}" value="${has?esc(m):''}" inputmode="decimal"> / ${num(q.marks)}</label>`:`<span class="chip ${has?'done':'wait'}">${has?num(m)+'/'+num(q.marks):'Marking pending'}</span>`;
+  const ph=d.photos.filter(p=>p.q==q.id);
+  return `<article class="q">${qHead(q,i)}<div class="qtext">${esc(q.body)}</div><div class="cols"><div><h4>${teacher?"Student's answer":'Your answer'}</h4>${showAns(q,v)}${phList(ph,false)}</div><div class="model"><h4>${auto?'Correct answer':'Model answer'}</h4>${model(q)}${q.explanation?`<p class="expl"><b>Why:</b> ${esc(q.explanation)}</p>`:''}</div></div>
+  <div class="mk">${mark}${teacher&&!auto?`<input class="rm" data-gr="${q.id}" aria-label="Remark" placeholder="Remark for the student (optional)" value="${esc(mm.r||'')}">`:mm.r?`<p class="remark"><b>Teacher's remark:</b> ${esc(mm.r)}</p>`:''}</div></article>`}).join('')}
+async function vResult(){const d=await call('s_result',{p_sub:V.id});
+  return `<section class="wrap nocopy"><div class="tbar"><div><h1>${esc(d.test.title)}</h1><p class="mute">Submitted ${fmt(d.submitted_at)}</p></div><div class="big">${num(d.score.got)}<small> / ${num(d.total)}</small></div></div>${d.score.pending?'<p class="note">Some answers are still being marked.</p>':''}${review(d,false)}<p><button class="btn ghost" data-act="go" data-n="home">Back to my tests</button></p></section>`}
+
+/* ---------------- photos ---------------- */
+const PH={};
+async function loadPhotos(){for(const img of $$('img[data-photo]')){const id=img.dataset.photo;if(PH[id]){img.src=PH[id];continue}try{const d=await call('photo_get',{p_photo:id});if(d){PH[id]=d;$$(`img[data-photo="${id}"]`).forEach(i=>i.src=d)}}catch(e){}}}
+function shrink(f){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{let k=Math.min(1,1400/Math.max(im.width,im.height));const c=document.createElement('canvas');let out;for(let q=.62;q>.2;q-=.12){c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<650000)break;k*=.8}ok(out)};im.src=r.result};r.readAsDataURL(f)})}
+
+/* ---------------- teacher ---------------- */
+async function vTHome(){const d=await call('t_overview');
+  return `<section class="wrap"><h1>Overview</h1><p class="lead">${d.pending?`${d.pending} submission${d.pending==1?' is':'s are'} waiting for your marks.`:'Everything submitted so far is marked.'} Students see correct answers only for tests you release.</p>
+  <div class="stats">${[[d.students,'Active students'],[d.online,'Online in last 15 min'],[d.pending,'Waiting for marks'],[d.released,'Tests released'],[d.questions,'Questions in bank']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+  ${d.sharing.length?`<h2>Possible password sharing</h2><p class="lead">These accounts signed in while already signed in elsewhere 3 or more times in the last 30 days.</p><div class="ledger"><table class="stack"><thead><tr><th>Student</th><th class="r">Times</th></tr></thead><tbody>${d.sharing.map(s=>`<tr><td>${esc(s.name)} <span class="mute">· ${esc(s.username)}</span></td><td class="r">${s.n}</td></tr>`).join('')}</tbody></table></div>`:''}
+  <h2>Recent sign-ins</h2><div class="ledger"><table class="stack"><thead><tr><th>When</th><th>Who</th><th>Device</th></tr></thead><tbody>${d.logins.map(l=>`<tr><td>${fmt(l.at)}</td><td>${esc(l.name)}</td><td>${esc(l.device||'')}${l.replaced?' <span class="chip bad">Ended an earlier session</span>':''}</td></tr>`).join('')||'<tr><td colspan="3">No sign-ins yet.</td></tr>'}</tbody></table></div></section>`}
+const clsTabs=c=>`<div class="seg">${[11,12].map(x=>`<button class="${x==c?'on':''}" data-act="cls" data-c="${x}">Class ${x}</button>`).join('')}</div>`;
+let CHAPS=null;async function chaps(force){if(!CHAPS||force)CHAPS=await call('t_chapters');return CHAPS}
+const chName=(c,n)=>(CHAPS||[]).find(x=>x.cls==c&&x.no==n)?.name||('Chapter '+n);
+async function vTTests(){const c=V.cls||11;await chaps();const d=await call('t_tests',{p_cls:c});const ts=d.tests;
+  const row=t=>`<tr class="${t.published?'':'off'}"><td><b>${esc(t.title)}</b>${t.minutes?` <span class="mute">· ${t.minutes} min</span>`:''}${t.published?'':' <span class="chip none">Hidden from students</span>'}</td><td class="r">${t.qcount}</td><td class="r">${num(t.total)}</td><td class="r">${t.submitted} of ${d.students}</td><td class="r">${t.marked}</td><td><button class="sw ${t.released?'on':''}" data-act="rel" data-id="${t.id}" data-v="${!t.released}" aria-pressed="${t.released}"><i></i>${t.released?'Released':'Hidden'}</button></td><td><div class="acts"><button class="btn ghost sm" data-act="edtest" data-id="${t.id}">Edit</button></div></td></tr>`;
+  const mk=ts.filter(t=>t.kind=='mock'),ch=ts.filter(t=>t.kind=='chapter');const groups=[...new Set(ch.map(t=>t.chapter_no))].sort((a,b)=>a-b);
+  return `<section class="wrap"><h1>Tests and answer release</h1><p class="lead">Switch a test to <b>Released</b> when you're ready for students to see the correct answers, model answers and their marks. You can hide it again at any time.</p>
+  <div class="tools">${clsTabs(c)}<button class="btn" data-act="newtest">+ New test</button></div>
+  <div class="ledger"><table class="stack"><thead><tr><th>Test</th><th class="r">Qs</th><th class="r">Marks</th><th class="r">Submitted</th><th class="r">Marked</th><th>Answers</th><th></th></tr></thead><tbody>
+  ${mk.length?`<tr class="grp"><td colspan="7">Mock exams</td></tr>`+mk.map(row).join(''):''}
+  ${groups.map(g=>`<tr class="grp"><td colspan="7">Chapter ${g} · ${esc(chName(c,g))}</td></tr>`+ch.filter(t=>t.chapter_no==g).map(row).join('')).join('')}
+  ${ts.length?'':'<tr><td colspan="7">No tests for this class yet.</td></tr>'}</tbody></table></div></section>`}
+async function vTTest(){const c=V.cls||11;await chaps();
+  if(!V.t){V.t=V.id?await call('t_test_get',{p_id:V.id}):{cls:c,kind:'chapter',chapter_no:V.ch||1,title:'',minutes:null,published:true,qids:[]};V.bank=await call('t_questions',{p_cls:V.t.cls,p_chapter:null});V.fch=V.t.kind=='chapter'?V.t.chapter_no:0}
+  const t=V.t,bank=V.bank,sel=t.qids;const byId=Object.fromEntries(bank.map(q=>[q.id,q]));const tot=sel.reduce((a,id)=>a+(+byId[id]?.marks||0),0);
+  const list=bank.filter(q=>!V.fch||q.chapter_no==V.fch);const cl=(CHAPS||[]).filter(x=>x.cls==t.cls);
+  return `<section class="wrap"><h1>${V.id?'Edit test':'New test'} · Class ${t.cls}</h1>
+  <form class="form" id="f-test"><label>Title<input id="tt-title" required value="${esc(t.title)}" placeholder="e.g. Chapter 3 · Set 2"></label>
+  <label>Type<select id="tt-kind"><option value="chapter" ${t.kind=='chapter'?'selected':''}>Chapter test</option><option value="mock" ${t.kind=='mock'?'selected':''}>Mock exam</option></select></label>
+  <label>Chapter (for chapter tests)<select id="tt-ch">${cl.map(x=>`<option value="${x.no}" ${x.no==t.chapter_no?'selected':''}>${x.no}. ${esc(x.name)}</option>`).join('')}</select></label>
+  <label>Time limit in minutes (blank = untimed)<input id="tt-min" type="number" min="1" value="${t.minutes??''}"></label>
+  <label class="row" style="align-items:center"><input type="checkbox" id="tt-pub" ${t.published?'checked':''}> Visible to students</label></form>
+  <h2>Questions in this test <span class="mute">· ${sel.length} selected · ${num(tot)} marks</span></h2>
+  ${sel.length?`<div class="qlist">${sel.map((id,i)=>{const q=byId[id];return q?`<div class="qi nocb"><div><span class="chip">Ch ${q.chapter_no}</span> <span class="chip none">${TY[q.qtype]} · ${num(q.marks)}m</span><p>${i+1}. ${esc(q.body.slice(0,220))}${q.body.length>220?'…':''}</p></div><div class="acts"><button class="btn ghost sm" data-act="mv" data-i="${i}" data-d="-1" aria-label="Move up">↑</button><button class="btn ghost sm" data-act="mv" data-i="${i}" data-d="1" aria-label="Move down">↓</button><button class="btn ghost sm danger" data-act="unsel" data-id="${id}">Remove</button></div></div>`:''}).join('')}</div>`:'<p class="mute">No questions selected yet. Pick them from the bank below.</p>'}
+  <h2>Pick from the question bank</h2><div class="tools"><label>Chapter <select id="tt-fch"><option value="0">All chapters</option>${cl.map(x=>`<option value="${x.no}" ${x.no==V.fch?'selected':''}>${x.no}. ${esc(x.name)} (${x.questions})</option>`).join('')}</select></label>
+  <span class="mute">Quick pick:</span><label>MCQ/A–R <input id="rp-a" type="number" min="0" value="10" style="width:80px"></label><label>Long/Journal <input id="rp-b" type="number" min="0" value="3" style="width:80px"></label><button class="btn ghost sm" data-act="randpick">Add at random</button></div>
+  <div class="qlist">${list.map(q=>`<label class="qi"><input type="checkbox" data-pick="${q.id}" ${sel.includes(q.id)?'checked':''}><div><span class="chip">Ch ${q.chapter_no}</span> <span class="chip none">${TY[q.qtype]} · ${num(q.marks)}m · ${esc(q.difficulty)}</span>${q.used?` <span class="mute">in ${q.used} test${q.used==1?'':'s'}</span>`:''}<p>${esc(q.body.slice(0,260))}${q.body.length>260?'…':''}</p></div><span></span></label>`).join('')||'<p class="mute" style="padding:12px 16px;margin:0">No questions in this chapter yet.</p>'}</div>
+  <div class="bar sticky"><button class="btn" data-act="savetest">Save test</button><button class="btn ghost" data-act="go" data-n="t-tests">Cancel</button>${V.id?`<button class="btn ghost danger" data-act="deltest" data-confirm style="margin-left:auto">Delete test</button>`:''}</div></section>`}
+function readTestForm(){const t=V.t;t.title=$('#tt-title').value;t.kind=$('#tt-kind').value;t.chapter_no=+$('#tt-ch').value;t.minutes=$('#tt-min').value?+$('#tt-min').value:null;t.published=$('#tt-pub').checked}
+async function vTSubs(){const all=await call('t_subs');const f=V.f||'needs';const list=all.filter(s=>f=='all'?true:f=='needs'?s.needs:!s.submitted_at);
+  return `<section class="wrap"><h1>Marking</h1><p class="lead">MCQs and assertion–reason questions are marked automatically. Long answers and journal entries need your marks.</p>
+  <div class="tools"><div class="seg">${[['needs','Needs marks'],['all','All'],['open','In progress']].map(([k,l])=>`<button class="${f==k?'on':''}" data-act="subf" data-f="${k}">${l} (${all.filter(s=>k=='all'?true:k=='needs'?s.needs:!s.submitted_at).length})</button>`).join('')}</div></div>
+  <div class="ledger"><table class="stack"><thead><tr><th>Student</th><th>Test</th><th>Submitted</th><th>Status</th><th class="r">Score</th><th></th></tr></thead><tbody>${list.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.title)} <span class="mute">· Class ${s.cls}</span></td><td>${s.submitted_at?fmt(s.submitted_at):'Started '+fmt(s.started_at)}${s.late?' <span class="chip bad">Late</span>':''}</td><td><span class="chip ${!s.submitted_at?'none':s.needs?'wait':'done'}">${!s.submitted_at?'In progress':s.needs?'Needs marks':'Marked'}</span></td><td class="r">${s.submitted_at?num(s.score.got)+'/'+num(s.total):''}</td><td><div class="acts">${s.submitted_at?`<button class="btn sm" data-act="grade" data-id="${s.id}">${s.needs?'Mark':'Open'}</button>`:''}<button class="btn ghost sm" data-act="reattempt" data-id="${s.id}" data-confirm>${s.submitted_at?'Allow re-attempt':'Reset'}</button></div></td></tr>`).join('')||'<tr><td colspan="6">Nothing here.</td></tr>'}</tbody></table></div></section>`}
+async function vTGrade(){const d=await call('t_sub',{p_sub:V.id});
+  return `<section class="wrap"><div class="tbar"><div><h1>${esc(d.student.name)} · ${esc(d.test.title)}</h1><p class="mute">Class ${d.test.cls} · submitted ${fmt(d.submitted_at)}${d.late?' · <b>after the time limit</b>':''}</p></div><div class="big">${num(d.score.got)}<small> / ${num(d.total)}</small></div></div>${review(d,true)}
+  <div class="bar sticky"><button class="btn" data-act="savegrade">Save marks</button><button class="btn ghost" data-act="go" data-n="t-subs">Back</button><span class="mute">${d.test.released?'This test is released, so the student will see these marks and remarks.':'Not released yet. The student sees nothing until you release this test.'}</span></div></section>`}
+async function vTUsers(){const st=await call('t_students');const c=V.cls||0;const list=st.filter(u=>!c||u.cls==c);
+  return `<section class="wrap"><h1>Students</h1><p class="lead">Each student has one login. Signing in on a second device signs the first one out straight away, so a shared password stops working for both people.</p>
+  ${V.newpw?`<p class="note">Password for <b>${esc(V.newpw[0])}</b>: <code>${esc(V.newpw[1])}</code>. Share it with the student privately; they can change it under Account.</p>`:''}
+  <div class="tools"><div class="seg">${[[0,'All'],[11,'Class 11'],[12,'Class 12']].map(([k,l])=>`<button class="${c==k?'on':''}" data-act="ucls" data-c="${k}">${l}</button>`).join('')}</div><span class="mute">${list.length} student${list.length==1?'':'s'}</span></div>
+  <div class="ledger"><table class="stack"><thead><tr><th>Name</th><th>Username</th><th>Class</th><th>Session</th><th>Last sign-in</th><th class="r">Tests</th><th></th></tr></thead><tbody>${list.map(u=>`<tr class="${u.active?'':'off'}"><td><b>${esc(u.full_name)}</b>${u.batch?` <span class="mute">· ${esc(u.batch)}</span>`:''}${u.active?'':' <span class="chip bad">Disabled</span>'}</td><td><code>${esc(u.username)}</code></td><td>${u.cls}</td><td><span class="chip ${u.signed_in?'done':'none'}">${u.signed_in?'Signed in':'Signed out'}</span>${u.signed_in&&u.device?` <span class="mute">${esc(u.device)}</span>`:''}</td><td>${u.last_login?fmt(u.last_login):'Never'}</td><td class="r">${u.submitted}</td>
+  <td><div class="acts">${u.signed_in?`<button class="btn ghost sm" data-act="kick" data-id="${u.id}" data-confirm>Sign out</button>`:''}<button class="btn ghost sm" data-act="resetpw" data-id="${u.id}" data-u="${esc(u.username)}" data-confirm>New password</button><button class="btn ghost sm" data-act="eduser" data-id="${u.id}">Edit</button><button class="btn ghost sm" data-act="active" data-id="${u.id}" data-v="${!u.active}">${u.active?'Disable':'Enable'}</button></div></td></tr>`).join('')||'<tr><td colspan="7">No students yet. Add the first one below.</td></tr>'}</tbody></table></div>
+  ${(()=>{const e=V.edit&&st.find(u=>u.id==V.edit);return `<h2 id="userform">${e?'Edit '+esc(e.full_name):'Add a student'}</h2><form class="form" id="f-user"><label>Full name<input id="u-name" required value="${esc(e?.full_name||'')}"></label>
+  ${e?'':`<label>Username<input id="u-user" required pattern="[a-z0-9._]{3,30}" title="3–30 lowercase letters, numbers, dots or underscores" placeholder="e.g. neha.s" autocapitalize="none" spellcheck="false"></label><label>Password<input id="u-pw" required minlength="6" value="${genpw()}"></label>`}
+  <label>Class<select id="u-cls"><option ${e?.cls==11?'selected':''}>11</option><option ${e?.cls==12?'selected':''}>12</option></select></label><label>Batch (optional)<input id="u-batch" value="${esc(e?.batch||'')}" placeholder="e.g. Morning"></label>
+  <div class="row"><button class="btn">${e?'Save changes':'Create login'}</button>${e?`<button class="btn ghost" data-act="uncancel">Cancel</button><button class="btn ghost danger" data-act="deluser" data-id="${e.id}" data-confirm style="margin-left:auto">Delete student and their work</button>`:''}</div></form>`})()}</section>`}
+function qSummary(q){return `<details><summary>Show answer</summary><div class="model" style="margin-top:6px">${model(q)}${q.explanation?`<p class="expl"><b>Why:</b> ${esc(q.explanation)}</p>`:''}</div></details>`}
+async function vTQs(){const c=V.cls||11;const cl=(await chaps(true)).filter(x=>x.cls==c);const ch=V.ch||0;const list=await call('t_questions',{p_cls:c,p_chapter:ch||null});const tf=V.tf||'';const shown=list.filter(q=>!tf||q.qtype==tf);
+  return `<section class="wrap"><h1>Question bank</h1><p class="lead">All questions for Class ${c}, by chapter. Put questions into tests from <b>Tests &amp; answers</b>. Students never see answers until a test is released.</p>
+  <div class="tools">${clsTabs(c)}<label>Chapter <select id="qf-ch"><option value="0">All chapters</option>${cl.map(x=>`<option value="${x.no}" ${x.no==ch?'selected':''}>${x.no}. ${esc(x.name)} (${x.questions})</option>`).join('')}</select></label>
+  <label>Type <select id="qf-t"><option value="">All</option>${Object.entries(TY).map(([k,v])=>`<option value="${k}" ${tf==k?'selected':''}>${v}</option>`).join('')}</select></label>
+  <button class="btn" data-act="newq">+ New question</button><button class="btn ghost" data-act="go" data-n="t-import">Bulk import</button></div>
+  ${ch?`<form class="tools" id="f-chname"><label>Chapter name <input id="ch-name" value="${esc(chName(c,ch))}" style="min-width:280px"></label><button class="btn ghost sm">Rename</button></form>`:''}
+  <p class="mute">${shown.length} question${shown.length==1?'':'s'}</p>
+  <div class="qlist">${shown.map(q=>`<div class="qi nocb"><div><span class="chip">Ch ${q.chapter_no}</span> <span class="chip none">${TY[q.qtype]} · ${num(q.marks)} mark${q.marks==1?'':'s'} · ${esc(q.difficulty)}</span>${q.used?` <span class="mute">in ${q.used} test${q.used==1?'':'s'}</span>`:''}<p>${esc(q.body)}</p>${q.qtype=='mcq'?`<ol type="A" style="margin:6px 0">${(q.options||[]).map(o=>`<li>${esc(o)}</li>`).join('')}</ol>`:''}${qSummary(q)}</div><div class="acts"><button class="btn ghost sm" data-act="edq" data-id="${q.id}">Edit</button><button class="btn ghost sm danger" data-act="delq" data-id="${q.id}" data-confirm>Delete</button></div></div>`).join('')||'<p class="mute" style="padding:12px 16px;margin:0">No questions here yet.</p>'}</div></section>`}
+const jToText=m=>(Array.isArray(m)?m:[]).map(r=>r.map(x=>String(x??'')).join(' | ')).join('\n');
+const textToJ=s=>s.split('\n').filter(l=>l.trim()).map(l=>{const p=l.split('|').map(x=>x.trim());return[p[0]||'',p[1]||'',(p[2]||'').replace(/[,₹\s]/g,''),(p[3]||'').replace(/[,₹\s]/g,'')]});
+async function vTQ(){const c=V.cls||11;const cl=(await chaps()).filter(x=>x.cls==c);let q=V.q;if(!q){q=V.id?(await call('t_questions',{p_cls:c,p_chapter:null})).find(x=>x.id==V.id):{cls:c,chapter_no:V.ch||1,qtype:'mcq',marks:1,body:'',options:['','','',''],answer:0,model:'',explanation:'',difficulty:'medium'};V.q=q}
+  return `<section class="wrap"><h1>${q.id?'Edit question':'New question'} · Class ${c}</h1>${q.used?`<p class="note">This question is used in ${q.used} test${q.used==1?'':'s'}. Changes show up there too.</p>`:''}
+  <form class="form" id="f-q" data-t="${q.qtype}"><label>Chapter<select id="q-ch">${cl.map(x=>`<option value="${x.no}" ${x.no==q.chapter_no?'selected':''}>${x.no}. ${esc(x.name)}</option>`).join('')}</select></label>
+  <label>Type<select id="q-type">${Object.entries(TY).map(([k,v])=>`<option value="${k}" ${q.qtype==k?'selected':''}>${v}</option>`).join('')}</select></label>
+  <label>Marks<input id="q-marks" type="number" min="0.5" step="0.5" value="${q.marks}"></label><label>Difficulty<select id="q-diff">${['easy','medium','hard'].map(x=>`<option ${q.difficulty==x?'selected':''}>${x}</option>`).join('')}</select></label>
+  <label class="full">Question<textarea id="q-body" rows="5" required placeholder="For assertion–reason, put the Assertion and the Reason on separate lines">${esc(q.body)}</textarea></label>
+  <fieldset class="full f-mcq"><legend>Options (select the correct one)</legend>${[0,1,2,3].map(k=>`<label class="optin"><input type="radio" name="q-ans" value="${k}" ${q.answer==k?'checked':''} aria-label="Option ${'ABCD'[k]} is correct"><b>${'ABCD'[k]}</b><input id="q-o${k}" value="${esc((q.options||[])[k]||'')}" placeholder="Option ${'ABCD'[k]}"></label>`).join('')}</fieldset>
+  <label class="full f-ar">Correct choice<select id="q-ar">${AR.map((o,k)=>`<option value="${k}" ${q.answer==k&&q.qtype=='ar'?'selected':''}>${'ABCD'[k]}. ${o}</option>`).join('')}</select></label>
+  <label class="full f-long">Model answer<textarea id="q-model" rows="8">${esc(typeof q.model=='string'?q.model:'')}</textarea></label>
+  <label class="full f-journal">Model entries, one row per line: Date | Particulars | Debit | Credit (start credit lines with "To")<textarea id="q-jm" rows="8" placeholder="2025 Apr 1 | Cash A/c Dr. | 100000 |&#10; | To Capital A/c | | 100000">${esc(jToText(q.model))}</textarea></label>
+  <label class="full">Explanation shown with the answer (optional)<textarea id="q-exp" rows="2">${esc(q.explanation||'')}</textarea></label>
+  <div class="row"><button class="btn">Save question</button><button class="btn ghost" data-act="go" data-n="t-qs">Cancel</button></div></form></section>`}
+function vTImport(){return `<section class="wrap"><h1>Bulk import questions</h1><p class="lead">Paste questions in the format below. Each question can optionally be put into a test by giving its title; the test is created if it doesn't exist yet.</p>
+  <pre class="fmt">[
+ {"cls":11,"ch":3,"type":"mcq","marks":1,"q":"Question text","opts":["A","B","C","D"],"ans":1,"exp":"Optional explanation","test":"Chapter 3 · Set 1"},
+ {"cls":11,"ch":3,"type":"ar","marks":1,"q":"Assertion (A): …\\nReason (R): …","ans":0},
+ {"cls":11,"ch":3,"type":"long","marks":4,"q":"Explain …","model":"Model answer"},
+ {"cls":11,"ch":3,"type":"journal","marks":6,"q":"Pass entries …","model":[["Apr 1","Cash A/c Dr.","100000",""],["","To Capital A/c","","100000"]]},
+ {"cls":12,"ch":1,"type":"mcq","q":"…","opts":["…","…","…","…"],"ans":2,"test":"Mock Exam 2","test_kind":"mock","test_minutes":180}
+]</pre><p class="mute">"ans" counts from 0 (0 = A, 1 = B, 2 = C, 3 = D). Optional: "diff": "easy" | "medium" | "hard".</p>
+  <form class="form" id="f-import"><label class="full">Load from a .json file (optional)<input type="file" id="imp-file" accept=".json,application/json"></label><label class="full">Questions<textarea id="imp" rows="14" required spellcheck="false"></textarea></label><div class="row"><button class="btn">Import</button><button class="btn ghost" data-act="go" data-n="t-qs">Back</button></div></form></section>`}
+function vAcct(){return `<section class="wrap"><h1>Account</h1><p class="lead">Signed in as <b>${esc(S.name)}</b> (<code>${esc(S.username)}</code>).</p>
+  <h2>Change password</h2><form class="form" id="f-pw"><label>Current password<input id="pw-old" type="password" autocomplete="current-password" required></label><label>New password<input id="pw-new" type="password" autocomplete="new-password" minlength="6" required></label><label>Repeat new password<input id="pw-new2" type="password" autocomplete="new-password" minlength="6" required></label><div class="row"><button class="btn">Change password</button></div></form>
+  ${S.role=='teacher'?`<h2>Storage</h2><p class="lead">Answer photos take the most space. Remove photos from submissions older than a number of days (marks and typed answers are kept).</p><form class="tools" id="f-purge"><label>Older than <input id="pg-d" type="number" min="30" value="180" style="width:100px"> days</label><button class="btn ghost" data-confirm>Remove old photos</button></form>`:''}</section>`}
+const VIEWS={login:vLogin,home:vHome,take:vTake,result:vResult,acct:vAcct,'t-home':vTHome,'t-tests':vTTests,'t-test':vTTest,'t-subs':vTSubs,'t-grade':vTGrade,'t-users':vTUsers,'t-qs':vTQs,'t-q':vTQ,'t-import':vTImport};
+
+/* ---------------- actions ---------------- */
+const go=(v)=>{V=v;scrollTo(0,0);return render()};
+const flash=(m,bad)=>{V.msg=m;V.bad=bad;return render()};
+const A={
+ go:d=>{if(TK&&V.n=='take')autosave();TK=null;go({n:d.n})},
+ logout:async()=>{try{if(TK)await autosave();await call('logout')}catch(e){}S=null;LS.del('ap_session');TK=null;go({n:'login',msg:'You have signed out.'})},
+ start:d=>{TK=null;go({n:'take',id:d.id})},
+ result:d=>go({n:'result',id:d.id}),
+ ask:()=>{TK.ask=true;render().then(()=>$('.bar')?.scrollIntoView({block:'center'}))},
+ unask:()=>{TK.ask=false;render()},
+ submit:b=>{b.disabled=true;TK.submitting=true;autosave().finally(doSubmit)},
+ leave:async()=>{TK.dirty=true;await autosave();TK=null;go({n:'home',msg:'Your answers are saved. Continue any time before submitting.'})},
+ addrow:d=>{TK.a[d.id].push(['','','','']);TK.dirty=true;render()},
+ phdel:async d=>{try{await call('s_photo_del',{p_photo:d.id});TK.photos=TK.photos.filter(p=>p.id!=d.id);render()}catch(e){}},
+ cls:d=>{const n=V.n;go({n,cls:+d.c})},
+ ucls:d=>go({n:'t-users',cls:+d.c}),
+ rel:async d=>{await call('t_test_flags',{p_id:d.id,p_released:d.v=='true',p_published:null});render()},
+ newtest:()=>go({n:'t-test',cls:V.cls||11}),
+ edtest:d=>go({n:'t-test',id:d.id,cls:V.cls||11}),
+ unsel:d=>{readTestForm();V.t.qids=V.t.qids.filter(x=>x!=d.id);render()},
+ mv:d=>{readTestForm();const a=V.t.qids,i=+d.i,j=i+ +d.d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];render()},
+ randpick:()=>{readTestForm();const pool=V.bank.filter(q=>(!V.fch||q.chapter_no==V.fch)&&!V.t.qids.includes(q.id));const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+   const a=sh(pool.filter(q=>q.qtype=='mcq'||q.qtype=='ar')).slice(0,+$('#rp-a').value||0),b=sh(pool.filter(q=>q.qtype=='long'||q.qtype=='journal')).slice(0,+$('#rp-b').value||0);V.t.qids.push(...a.map(q=>q.id),...b.map(q=>q.id));render()},
+ savetest:async()=>{readTestForm();const t=V.t;if(!t.title.trim())return flash('Please give the test a title.',1);if(!t.qids.length)return flash('Please pick at least one question.',1);
+   const cls=t.cls;await call('t_test_save',{p:{...t,chapter_no:t.kind=='chapter'?t.chapter_no:null}});go({n:'t-tests',cls,msg:'Test saved.'})},
+ deltest:async()=>{const cls=V.t.cls;await call('t_test_delete',{p_id:V.id});go({n:'t-tests',cls,msg:'Test deleted.'})},
+ subf:d=>go({n:'t-subs',f:d.f}),
+ grade:d=>go({n:'t-grade',id:d.id}),
+ savegrade:async()=>{const m={};$$('[data-gm]').forEach(el=>{m[el.dataset.gm]={m:el.value.trim(),r:$(`[data-gr="${el.dataset.gm}"]`)?.value||''}});await call('t_grade',{p_sub:V.id,p_manual:m});go({n:'t-subs',msg:'Marks saved.'})},
+ reattempt:async d=>{await call('t_reattempt',{p_sub:d.id});flash('Done. The student can now take this test again.')},
+ kick:async d=>{await call('t_kick',{p_user:d.id});flash('Signed out.')},
+ resetpw:async d=>{const p=genpw();const r=await call('t_set_password',{p_user:d.id,p_new:p});if(r.error)return flash(MSG[r.error],1);V.newpw=[d.u,p];V.msg='';render()},
+ active:async d=>{await call('t_set_active',{p_user:d.id,p_active:d.v=='true'});render()},
+ eduser:d=>{V.edit=d.id;V.newpw=null;render().then(()=>$('#userform')?.scrollIntoView())},
+ uncancel:()=>{V.edit=null;render()},
+ deluser:async d=>{await call('t_student_delete',{p_user:d.id});V.edit=null;flash('Student deleted.')},
+ newq:()=>go({n:'t-q',cls:V.cls||11,ch:V.ch||1}),
+ edq:d=>go({n:'t-q',cls:V.cls||11,id:d.id,ch:V.ch}),
+ delq:async d=>{const r=await call('t_question_delete',{p_id:d.id});if(r.error)return flash(MSG[r.error],1);flash('Question deleted.')},
+};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;e.preventDefault();
+  if('confirm' in b.dataset&&!b.classList.contains('armed')){b.classList.add('armed');b.dataset.label=b.textContent;b.textContent='Click again to confirm';setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent=b.dataset.label}},4000);return}
+  if(V.msg&&!['ask','unask','addrow','phdel','mv','unsel','randpick'].includes(b.dataset.act)){V.msg='';V.bad=0}
+  try{await A[b.dataset.act]?.(b.dataset,b)}catch(err){if(err.message!='SESSION_ENDED')flash(errText(err),1)}});
+document.addEventListener('click',e=>{const im=e.target.closest('.phs.big img');if(im&&im.src){const d=$('#dlg');d.innerHTML=`<img src="${im.src}" alt="Answer photo, full size">`;d.showModal()}});
+$('#dlg').addEventListener('click',()=>$('#dlg').close());
+document.addEventListener('input',e=>{const el=e.target;if(!TK||V.n!='take')return;if(el.dataset.j){TK.a[el.dataset.j][+el.dataset.r][+el.dataset.c]=el.value;TK.dirty=true}else if(el.dataset.q&&el.type!='radio'){TK.a[el.dataset.q]=el.value;TK.dirty=true}});
+document.addEventListener('change',async e=>{const el=e.target;
+  if(TK&&V.n=='take'&&el.type=='radio'&&el.dataset.q){TK.a[el.dataset.q]=+el.value;TK.dirty=true;autosave()}
+  if(TK&&el.dataset.ph&&el.files&&el.files[0]){const lab=el.closest('label');lab.firstChild.textContent='Uploading… ';try{const data=await shrink(el.files[0]);const r=await call('s_photo_add',{p_test:TK.id,p_question:el.dataset.ph,p_data:data});PH[r.id]=data;TK.photos.push({id:r.id,q:el.dataset.ph});render()}catch(err){if(err.message!='SESSION_ENDED')flash(errText(err),1)}}
+  if(el.id=='qf-ch'){V.ch=+el.value;render()}
+  if(el.id=='qf-t'){V.tf=el.value;render()}
+  if(el.id=='tt-fch'){readTestForm();V.fch=+el.value;render()}
+  if(el.dataset.pick){readTestForm();const id=el.dataset.pick;if(el.checked){if(!V.t.qids.includes(id))V.t.qids.push(id)}else V.t.qids=V.t.qids.filter(x=>x!=id);render()}
+  if(el.id=='q-type')$('#f-q').dataset.t=el.value;
+  if(el.id=='imp-file'&&el.files[0]){const t=await el.files[0].text();$('#imp').value=t;try{const n=JSON.parse(t).length;V.msg=`File loaded: ${n} questions. Click Import to add them.`;V.bad=0;const box=$('.note')||document.createElement('p');box.className='note';box.textContent=V.msg;if(!box.isConnected)$('#f-import').before(box)}catch(e){}}});
+const FORMS={
+ 'f-login':async()=>{const b=$('#lg-b');b.disabled=true;b.textContent='Signing in…';try{const r=await api('login',{p_username:$('#lg-u').value,p_password:$('#lg-p').value,p_device:devName()});if(r.error){V={n:'login',msg:MSG[r.error],bad:1};return render()}
+   S={token:r.token,role:r.role,name:r.name,username:r.username,cls:r.cls};LS.set('ap_session',S);go({n:r.role=='teacher'?'t-home':'home',msg:r.replaced?'You were already signed in on another device. That session has now been closed.':''})}catch(e){V={n:'login',msg:errText(e),bad:1};render()}},
+ 'f-setup':async()=>{if($('#su-pw').value!==$('#su-pw2').value){V={n:'login',msg:'The two passwords don\'t match.',bad:1};return render()}const r=await api('setup_teacher',{p_username:$('#su-user').value,p_name:$('#su-name').value,p_password:$('#su-pw').value});if(r.error){V={n:'login',msg:MSG[r.error],bad:1};return render()}V={n:'login',msg:'Teacher account created. Please sign in.'};render()},
+ 'f-user':async()=>{const e=V.edit;const p={id:e||'',full_name:$('#u-name').value,cls:+$('#u-cls').value,batch:$('#u-batch').value};if(!e){p.username=$('#u-user').value.trim().toLowerCase();p.password=$('#u-pw').value}
+   const r=await call('t_student_save',{p});if(r.error)return flash(MSG[r.error],1);V.edit=null;if(!e){V.newpw=[p.username,p.password];V.msg=''}else V.msg='Saved.';render()},
+ 'f-q':async()=>{const t=$('#q-type').value;const q={id:V.q.id||'',cls:V.cls||11,chapter_no:+$('#q-ch').value,qtype:t,marks:+$('#q-marks').value||1,body:$('#q-body').value.trim(),difficulty:$('#q-diff').value,explanation:$('#q-exp').value.trim(),options:null,answer:null,model:null};
+   if(t=='mcq'){q.options=[0,1,2,3].map(k=>$('#q-o'+k).value.trim());if(q.options.some(o=>!o))return flash('Please fill in all four options.',1);q.answer=+(document.querySelector('[name=q-ans]:checked')?.value??0)}
+   if(t=='ar')q.answer=+$('#q-ar').value;if(t=='long')q.model=$('#q-model').value.trim();if(t=='journal')q.model=textToJ($('#q-jm').value);
+   await call('t_question_save',{q});go({n:'t-qs',cls:q.cls,ch:V.ch||0,msg:'Question saved.'})},
+ 'f-import':async()=>{let items;try{items=JSON.parse($('#imp').value)}catch(e){return flash('That is not valid JSON: '+e.message,1)}if(!Array.isArray(items))items=[items];
+   const bad=items.findIndex(x=>!x.cls||!x.ch||!TY[x.type]||!x.q);if(bad>=0)return flash(`Item ${bad+1} is missing cls, ch, type or q.`,1);
+   let n=0;for(let i=0;i<items.length;i+=100){const r=await call('t_import',{items:items.slice(i,i+100)});n+=r.imported}go({n:'t-qs',cls:items[0].cls,msg:`Imported ${n} questions.`})},
+ 'f-chname':async()=>{await call('t_chapter_save',{p_cls:V.cls||11,p_no:V.ch,p_name:$('#ch-name').value});flash('Chapter renamed.')},
+ 'f-pw':async()=>{if($('#pw-new').value!==$('#pw-new2').value)return flash('The two new passwords don\'t match.',1);const r=await call('change_password',{p_old:$('#pw-old').value,p_new:$('#pw-new').value});if(r.error)return flash(MSG[r.error],1);flash('Password changed.')},
+ 'f-purge':async()=>{const r=await call('t_purge_photos',{p_days:+$('#pg-d').value||180});flash(`Removed ${r.deleted} photo${r.deleted==1?'':'s'}.`)}};
+document.addEventListener('submit',async e=>{e.preventDefault();const f=FORMS[e.target.id];if(!f)return;V.msg='';try{await f()}catch(err){if(err.message!='SESSION_ENDED')flash(errText(err),1)}});
+['contextmenu','copy'].forEach(ev=>document.addEventListener(ev,e=>{if(S&&S.role=='student'&&(V.n=='take'||V.n=='result')&&!e.target.closest('input,textarea'))e.preventDefault()}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)autosave();else if(S)api('ping',{p_token:S.token}).catch(()=>{})});
+setInterval(()=>tick(),1000);
+setInterval(()=>autosave(),15000);
+setInterval(()=>{if(S&&!document.hidden)api('ping',{p_token:S.token}).catch(()=>{})},20000);
+
+(async()=>{if(CFG.url.startsWith('__')){$('#app').innerHTML='<section class="wrap"><p class="note bad">This site has not been connected to its database yet.</p></section>';return}
+  if(S){try{const p=await api('ping',{p_token:S.token});S={...S,...p};V={n:S.role=='teacher'?'t-home':'home'}}catch(e){if(e.message=='SESSION_ENDED')return;V={n:'login',msg:errText(e),bad:1}}}
+  render()})();
+}
+</script>
+</body></html>
